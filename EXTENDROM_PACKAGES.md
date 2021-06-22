@@ -12,12 +12,12 @@ All options for the `EXTENDROM_PACKAGES` flag usually placed in `device/<vendor>
 |`MagiskManager`|root your device|[Homepage](https://github.com/topjohnwu/Magisk)
 |`DNS66`|DNS66 allows blocking host names via DNS - does NOT require root|[Homepage](https://jak-linux.org/projects/dns66/)
 |`AdAway`|A Free and Open Source ad blocker for Android|[Homepage](https://adaway.org/)
-|`Omega`||
-|`Lawnchair-stable`||
-|`Lawnchair-latest`||
-|`K9-Mail-latest`||
-|`Fennec`||
-|`QKSMS`||
-|`Etar`||
+|`Lawnchair-stable`|Lawnchair is the customizable Pixel Launcher alternative.|[Homepage](https://lawnchair.info/)
+|`Lawnchair-latest`|as Lawnchair-stable but might contain new features/bugs|[TG group](https://t.me/lawnchairci)
+|`Omega`|Launcher forked from Lawnchair|[Homepage](https://github.com/otakuhqz/omega)
+|`K9-Mail-latest`|Full-featured email client|[Homepage](https://k9mail.app/)
+|`Fennec`|Browser that supports current and anticipated web standards.|[Homepage](https://support.mozilla.org/products/mobile)
+|`QKSMS`|Replacement for the stock AOSP messaging app.|[Homepage](https://f-droid.org/en/packages/com.moez.QKSMS/)
+|`Etar`|Etar is a material designed open source calendar, for everyone!|[Homepage](https://f-droid.org/en/packages/ws.xsoh.etar/)
 
 a current list of all available options can be found always [here](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt)
