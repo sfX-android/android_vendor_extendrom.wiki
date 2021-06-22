@@ -10,8 +10,8 @@ All options for the `EXTENDROM_PACKAGES` flag usually placed in `device/<vendor>
 |`Phonesky`|the original Google Play store - but [patched](https://gitlab.com/Nanolx/microg-phonesky-iap-support) to allow in-app purchases on microG ROMs (e.g. /e/ OS)|
 |`MicrogGmsCore`|MicroG GmsCore is a free software reimplementation of Google's Play Services. Read the notes [here](https://github.com/sfX-android/android_vendor_extendrom#microg-gmscore-notes)|[Homepage](https://github.com/microg/GmsCore/wiki)
 |`MagiskManager`|root your device|[Homepage](https://github.com/topjohnwu/Magisk)
-|`DNS66`|DNS66 allows blocking host names via DNS|[Homepage](https://jak-linux.org/projects/dns66/)
-|`AdAway`||
+|`DNS66`|DNS66 allows blocking host names via DNS - does NOT require root|[Homepage](https://jak-linux.org/projects/dns66/)
+|`AdAway`|A Free and Open Source ad blocker for Android|[Homepage](https://adaway.org/)
 |`Omega`||
 |`Lawnchair-stable`||
 |`Lawnchair-latest`||
