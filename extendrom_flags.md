@@ -15,5 +15,5 @@ all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`)
 1. The recents provider is implemented by an overlay which respects your home launcher. While BLISS will just work as well you could also install any other Launcher and it will work there as well.
 1. in order to use that flag you actually need to add this to your manifest:
 ~~~
-<project path="packages/apps/Trebuchet" name="LineageOS/android_packages_apps_Trebuchet" remote="github" revision="lineage-17.1" />
+<project path="packages/apps/Trebuchet" name="LineageOS/android_packages_apps_Trebuchet" remote="github" revision="lineage-<version>" />
 ~~~
