@@ -40,7 +40,7 @@ So actually who wants to use that flag??
 ### (***)EXTENDROM_PREROOT_BOOT
 
 About: 
-_**Pre-rooting with MAGISK seemingless within the AOSP build process.**_
+_**Pre-rooting with MAGISK seemingless within the AOSP build process while keeping AVB / DM-VERITY intact !**_
 
 Important: This has been tested on the A/B device OnePlus 7T pro (hotdog) only! No idea what happens on devices without a dedicated recovery partition / boot image without ramdisk. I guess it just needs to be slightly adapted though as it all uses the internal magisk functions for patching.
 
