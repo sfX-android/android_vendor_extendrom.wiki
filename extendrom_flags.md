@@ -39,7 +39,16 @@ So actually who wants to use that flag??
 
 ### (***)EXTENDROM_PREROOT_BOOT
 
+About: 
+_**Pre-rooting with MAGISK seemingless within the AOSP build process.**_
+
 Important: This has been tested on the A/B device OnePlus 7T pro (hotdog) only! No idea what happens on devices without a dedicated recovery partition / boot image without ramdisk. I guess it just needs to be slightly adapted though as it all uses the internal magisk functions for patching.
+
+So what it does: 
+1. when executing `get_prebuilts.sh` the [specified](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt) Magisk version will be downloaded, extracted and all necessary components moved to a temporary patch dir (out/.magisk)
+1. When building your ROM a slightly modified [magisk boot_patch.sh](https://github.com/topjohnwu/Magisk/blob/v23.0/scripts/boot_patch.sh) will be executed (also a slighthly modded utils_functions.sh gets included) which actually does the patching of your boot.img
+
+The mentioned modifications are: fix compatibility issues when running on linux instead of Android.
 
 When you enable this flag you HAVE to use a **custom mkbootimg.mk** in order to make use of it. That means you have to set this in your `BoardConfig.mk`:
 
@@ -68,6 +77,6 @@ $(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(AVBTOOL) $(INTERNAL_BOOTIMAGE_FILE
 `MAGISK_TARGET_ARCH=arm64` is required on 64bit devices and can be left out if your device is not 64bit.<br/>
 If you prefer you can set `export MAGISK_TARGET_ARCH=arm64` in your `vendorsetup.sh` instead of here, too.
 
-`ROOT_BOOT_BIN` is the script coming with vendor/extendrom which does the pre-rooting and $$PWD is needed when executing as it expects an absolute path. When specifying a custom mkbootimg.mk you also have to set INSTALLED_RECOVERYIMAGE_TARGET there usually.
+`ROOT_BOOT_BIN` is the script coming with vendor/extendrom which does the pre-rooting and `$$PWD` is needed as it expects an absolute path. When specifying a custom mkbootimg.mk you also have to set INSTALLED_RECOVERYIMAGE_TARGET there usually.
 
 When it comes to AVB / dm-verity it is important to set the pre-root script BEFORE adding the hash footer (obviously). The result is a boot image accepted by a locked bootloader **(when your bootloader supports custom ROMs / keys**) which means you can use a custom ROM + MAGISK and all that on a fully locked device.. 
