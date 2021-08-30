@@ -42,7 +42,7 @@ So actually who wants to use that flag??
 About: 
 _**Pre-rooting with MAGISK seemingless within the AOSP build process while keeping AVB / DM-VERITY intact !**_
 
-Important: This has been tested on the A/B device OnePlus 7T pro (hotdog) only! No idea what happens on devices without a dedicated recovery partition / boot image without ramdisk. I guess it just needs to be slightly adapted though as it all uses the internal magisk functions for patching.
+Important: This has been tested on the A/B device OnePlus 7T pro (hotdog) only! No idea what happens on devices without a dedicated recovery partition / boot image without ramdisk. I guess it just means adding INSTALLED_RECOVERYIMAGE_TARGET to mkbootimg.mk as it all uses the internal magisk functions for patching.
 
 So what it does: 
 1. when executing `get_prebuilts.sh` the [specified](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt) Magisk version will be downloaded, extracted and all necessary components moved to a temporary patch dir (out/.magisk)
