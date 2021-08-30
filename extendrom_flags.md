@@ -55,7 +55,7 @@ $(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(AVBTOOL) $(INTERNAL_BOOTIMAGE_FILE
         $(call pretty,"Target boot image: $@")
         $(hide) $(MKBOOTIMG) $(INTERNAL_BOOTIMAGE_ARGS) $(INTERNAL_MKBOOTIMG_VERSION_ARGS) $(BOARD_MKBOOTIMG_ARGS) --output $@
         @echo "++++  PRE-ROOTing BOOT image!!!  ++++"
-        $(ROOT_BOOT_BIN) $$PWD/$@
+        MAGISK_TARGET_ARCH=arm64 $(ROOT_BOOT_BIN) $$PWD/$@
         $(hide) $(call assert-max-image-size,$@,$(call get-hash-image-max-size,$(BOARD_BOOTIMAGE_PARTITION_SIZE)))
         @echo "++++  Add hash footer to BOOT image  ++++"
         $(hide) $(AVBTOOL) add_hash_footer \
@@ -65,6 +65,9 @@ $(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(AVBTOOL) $(INTERNAL_BOOTIMAGE_FILE
           $(BOARD_AVB_BOOT_ADD_HASH_FOOTER_ARGS)
 ~~~
 
-ROOT_BOOT_BIN is the script coming with vendor/extendrom which does the pre-rooting and $$PWD is needed when executing as it expects an absolute path. When specifying a custom mkbootimg.mk you also have to set INSTALLED_RECOVERYIMAGE_TARGET there usually.
+`MAGISK_TARGET_ARCH=arm64` is required on 64bit devices and can be left out if your device is not 64bit.<br/>
+If you prefer you can set `export MAGISK_TARGET_ARCH=arm64` in your `vendorsetup.sh` instead of here, too.
+
+`ROOT_BOOT_BIN` is the script coming with vendor/extendrom which does the pre-rooting and $$PWD is needed when executing as it expects an absolute path. When specifying a custom mkbootimg.mk you also have to set INSTALLED_RECOVERYIMAGE_TARGET there usually.
 
 When it comes to AVB / dm-verity it is important to set the pre-root script BEFORE adding the hash footer (obviously). The result is a boot image accepted by a locked bootloader **(when your bootloader supports custom ROMs / keys**) which means you can use a custom ROM + MAGISK and all that on a fully locked device.. 
