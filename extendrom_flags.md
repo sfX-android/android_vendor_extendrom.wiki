@@ -57,7 +57,7 @@ When you enable this flag you HAVE to use a **custom mkbootimg.mk** in order to 
 example content of mkbootimg.mk:
 
 ~~~
-ROOT_BOOT_BIN := vendor/extendrom/root/root_boot.sh
+ROOT_BOOT_BIN := $(OUT_DIR)/.magisk/root_boot.sh
 
 # BOOT.IMG
 $(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(AVBTOOL) $(INTERNAL_BOOTIMAGE_FILES) $(BOARD_AVB_BOOT_KEY_PATH)
