@@ -35,7 +35,7 @@ So actually who wants to use that flag??
 * you are ultra paranoid and do not want to allow any updates of pre-packaged APK's
 
 **TL;DR:** <br/>
-99 of 100 won't enable this flag ;)
+99 of 100 humans won't enable this flag ;)
 
 ### (***)EXTENDROM_PREROOT_BOOT
 
@@ -44,39 +44,30 @@ _**Pre-rooting with MAGISK seemingless within the AOSP build process while keepi
 
 Important: This has been tested on the A/B device OnePlus 7T pro (hotdog) only! No idea what happens on devices without a dedicated recovery partition / boot image without ramdisk. I guess it just means adding INSTALLED_RECOVERYIMAGE_TARGET to mkbootimg.mk as it all uses the internal magisk functions for patching.
 
-So what it does: 
-1. when executing `get_prebuilts.sh` the [specified](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt) Magisk version will be downloaded, extracted and all necessary components moved to a temporary patch dir (out/.magisk)
-1. When building your ROM a slightly modified [magisk boot_patch.sh](https://github.com/topjohnwu/Magisk/blob/v23.0/scripts/boot_patch.sh) will be executed (also a slighthly modded utils_functions.sh gets included) which actually does the patching of your boot.img
+Requires:
+* `EXTENDROM_PREROOT_BOOT = true`
+* `EXTENDROM_PACKAGES = Magisk | SignMagisk`
 
-The mentioned modifications are: fix compatibility issues when running on linux instead of Android.
+So what it does: 
+1. when executing `vendor/extendrom/get_prebuilts.sh` the [specified](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt) Magisk version will be downloaded, extracted and all necessary components moved to a temporary patch dir (out/.magisk)
+1. When building your ROM a slightly* modified [magisk boot_patch.sh](https://github.com/topjohnwu/Magisk/blob/master/scripts/boot_patch.sh) will be executed (also a slightly* modded [utils_functions.sh](https://github.com/topjohnwu/Magisk/blob/master/scripts/util_functions.sh) gets included) which actually does the patching of your boot.img
+
+*The mentioned modifications are: fix compatibility issues when running on linux instead of Android. Those scripts can be found [here](https://github.com/sfX-android/android_vendor_extendrom/tree/main/root).
 
 When you enable this flag you HAVE to use a **custom mkbootimg.mk** in order to make use of it. That means you have to set this in your `BoardConfig.mk`:
 
 `BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/mkbootimg.mk`
 
-example content of mkbootimg.mk:
+A fully working example configuration for a mkbootimg.mk can be [found here](https://github.com/sfX-android/android_device_oneplus_hotdog/blob/eos-q_lockedbl/mkbootimg.mk). Note: that can differ from what you need, especially Samsung devices are different / having often one which need to be adapted accordingly.
 
-~~~
-ROOT_BOOT_BIN := $(OUT_DIR)/.magisk/root_boot.sh
-
-# BOOT.IMG
-$(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(AVBTOOL) $(INTERNAL_BOOTIMAGE_FILES) $(BOARD_AVB_BOOT_KEY_PATH)
-        $(call pretty,"Target boot image: $@")
-        $(hide) $(MKBOOTIMG) $(INTERNAL_BOOTIMAGE_ARGS) $(INTERNAL_MKBOOTIMG_VERSION_ARGS) $(BOARD_MKBOOTIMG_ARGS) --output $@
-        @echo "++++  PRE-ROOTing BOOT image!!!  ++++"
-        MAGISK_TARGET_ARCH=arm64 $(ROOT_BOOT_BIN) $$PWD/$@
-        $(hide) $(call assert-max-image-size,$@,$(call get-hash-image-max-size,$(BOARD_BOOTIMAGE_PARTITION_SIZE)))
-        @echo "++++  Add hash footer to BOOT image  ++++"
-        $(hide) $(AVBTOOL) add_hash_footer \
-          --image $@ \
-          --partition_size $(BOARD_BOOTIMAGE_PARTITION_SIZE) \
-          --partition_name boot $(INTERNAL_AVB_BOOT_SIGNING_ARGS) \
-          $(BOARD_AVB_BOOT_ADD_HASH_FOOTER_ARGS)
-~~~
-
-`MAGISK_TARGET_ARCH=arm64` is required on 64bit devices and can be left out if your device is not 64bit.<br/>
-If you prefer you can set `export MAGISK_TARGET_ARCH=arm64` in your `vendorsetup.sh` instead of here, too.
-
-`ROOT_BOOT_BIN` is the script coming with vendor/extendrom which does the pre-rooting and `$$PWD` is needed as it expects an absolute path. When specifying a custom mkbootimg.mk you also have to set INSTALLED_RECOVERYIMAGE_TARGET there usually.
-
-When it comes to AVB / dm-verity it is important to set the pre-root script BEFORE adding the hash footer (obviously). The result is a boot image accepted by a locked bootloader **(when your bootloader supports custom ROMs / keys**) which means you can use a custom ROM + MAGISK and all that on a fully locked device.. 
+Some notes about that `mkbootimg.mk`:
+* the most important line is: `MAGISK_TARGET_ARCH=arm64 $(ROOT_BOOT_BIN) $$PWD/$@` or just `$(ROOT_BOOT_BIN) $$PWD/$@`
+  * `MAGISK_TARGET_ARCH=arm64` is required on 64bit devices and can be left out if your device is not 64bit.
+  * If you prefer you can set `export MAGISK_TARGET_ARCH=arm64` in your `vendorsetup.sh` instead of here, too.
+* you need to set `ROOTBOOT=$(shell echo $$EXTENDROM_PREROOT_BOOT)` at the top of that file as well (I set it in my [BoardConfig](https://github.com/sfX-android/android_device_oneplus_hotdog/blob/eos-q_lockedbl/BoardConfig.mk) for other reasons though)
+* `ROOT_BOOT_BIN` is the script coming with vendor/extendrom which does the pre-rooting and `$$PWD` is needed as it expects an absolute path
+* Notice: When using AVB / dm-verity this path `--image $(OUT_DIR)/.magisk/IMAGES/boot.img` is important exactly like that as well
+* Even though you might not want to use the recovery coming with the ROM you are building -> when specifying a custom mkbootimg.mk you also might have to set INSTALLED_RECOVERYIMAGE_TARGET here.
+* When it comes to AVB / dm-verity it is important to set the pre-root script BEFORE adding the hash footer (obviously). The result is a boot image accepted by a locked bootloader **(when your bootloader supports custom ROMs / keys**) which means you can use a custom ROM + MAGISK and all that on a fully locked device.. 
+* The given mkbookimg.mk example also contains a block for using a prebuilt recovery which is not in scope of this documentation so you likely need to change that block completely (check your `build/core/Makefile`)
+* last but not least the example file handles rooting or not rooting automatically depending if the flag `EXTENDROM_PREROOT_BOOT = true` has been set or not. If you always wanna root you can leave out that part ofc (but the flag needs to be set always).
