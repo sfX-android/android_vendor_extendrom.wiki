@@ -64,7 +64,7 @@ Some notes about that `mkbootimg.mk`:
 * the most important line is: `MAGISK_TARGET_ARCH=arm64 $(ROOT_BOOT_BIN) $$PWD/$@` or just `$(ROOT_BOOT_BIN) $$PWD/$@`
   * `MAGISK_TARGET_ARCH=arm64` is required on 64bit devices and can be left out if your device is not 64bit.
   * If you prefer you can set `export MAGISK_TARGET_ARCH=arm64` in your `vendorsetup.sh` instead of here, too.
-* you need to set `ROOTBOOT=$(shell echo $$EXTENDROM_PREROOT_BOOT)` at the top of that file as well (I set it in my [BoardConfig](https://github.com/sfX-android/android_device_oneplus_hotdog/blob/eos-q_lockedbl/BoardConfig.mk) for other reasons though)
+* you need to set `ROOTBOOT := $(shell echo $$EXTENDROM_PREROOT_BOOT)` at the top of that file as well (I set it in my [BoardConfig](https://github.com/sfX-android/android_device_oneplus_hotdog/blob/eos-q_lockedbl/BoardConfig.mk) for other reasons though)
 * `ROOT_BOOT_BIN` is the script coming with vendor/extendrom which does the pre-rooting and `$$PWD` is needed as it expects an absolute path
 * Notice: When using AVB / dm-verity this path `--image $(OUT_DIR)/.magisk/IMAGES/boot.img` is important exactly like that as well
 * Even though you might not want to use the recovery coming with the ROM you are building -> when specifying a custom mkbootimg.mk you also might have to set INSTALLED_RECOVERYIMAGE_TARGET here.
