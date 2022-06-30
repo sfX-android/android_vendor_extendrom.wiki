@@ -73,7 +73,7 @@ not all devices can / will use the same `mkbootimg.mk`. You need to check `build
 1. add: `ROOTBOOT := $(shell echo $$EXTENDROM_PREROOT_BOOT)` at the top / first line
 1. add: `ROOT_BOOT_BIN := $(OUT_DIR)/.magisk/boot_patch.sh` at the top / second line
 1. copy the whole (matching to your device..) `$(INSTALLED_BOOTIMAGE_TARGET):` block from `build/core/Makefile`
-1. add: `@/bin/bash $(ROOT_BOOT_BIN) $$PWD/$@` in the block of `$(INSTALLED_BOOTIMAGE_TARGET):`
+1. add: `@/bin/bash $(ROOT_BOOT_BIN) $$PWD/$@` in the block of `$(INSTALLED_BOOTIMAGE_TARGET):` , AFTER the `MKBOOTIMG` line and BEFORE any AVB line
 1. add: `@cp -v $(OUT_DIR)/.magisk/new-boot.img  $(PRODUCT_OUT)/boot.img` after that
 
 some notes:
