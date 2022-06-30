@@ -68,7 +68,7 @@ When you enable this flag you HAVE to use a **custom mkbootimg.mk** in order to 
 
 A fully working example configuration for a mkbootimg.mk can be [found here](https://github.com/sfX-android/android_device_oneplus_hotdog/blob/eos-q_lockedbl/mkbootimg.mk). Note: that can differ from what you need, especially Samsung devices are different / having often one which need to be adapted accordingly.
 
-not all devices can / will use the same `mkbootimg.mk`. You need to check `build/core/Makefile` -> ``$(INSTALLED_BOOTIMAGE_TARGET):` to identify if you need to adapt this or not. Here are the most important things you need to do:
+not all devices can / will use the same `mkbootimg.mk`. You need to check `build/core/Makefile` -> `$(INSTALLED_BOOTIMAGE_TARGET):` to identify if you need to adapt this or not. Here are the most important things you need to do:
 
 1. add: `ROOTBOOT := $(shell echo $$EXTENDROM_PREROOT_BOOT)` at the top / first line
 1. add: `ROOT_BOOT_BIN := $(OUT_DIR)/.magisk/boot_patch.sh` at the top / second line
