@@ -50,6 +50,15 @@ Important: This has been tested on the A/B device OnePlus 7T pro (hotdog) only! 
 1. when executing `vendor/extendrom/get_prebuilts.sh` the [specified](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt) Magisk version will be downloaded, extracted and all necessary components moved to a temporary patch dir (out/.magisk)
 1. When building your ROM a completely unmodified [magisk boot_patch.sh](https://github.com/topjohnwu/Magisk/blob/master/scripts/boot_patch.sh) will be executed (also a completely unmodified [utils_functions.sh](https://github.com/topjohnwu/Magisk/blob/master/scripts/util_functions.sh) gets included) which actually does the patching of your boot.img like the Magisk App would do.
 
+#### Choose the right extendrom branch
+
+You might noticed that extendrom has several branches:
+
+- `main` -> usually the greatest and latest but sometimes Magisk had caused issues in the past on new releases
+- `magisk_vXX` -> always kept up2date with `main` with the only diff of the given specific Magisk (Major) release
+
+so choose e.g. `magisk_v24` to get the latest v24 magisk release or `magisk_v20` for the latest v20 etc.
+
 #### Required flags (`device/<vendor>/<model>/vendorsetup.sh`)
 
 * `EXTENDROM_PREROOT_BOOT = true`
