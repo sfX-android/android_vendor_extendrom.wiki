@@ -1,5 +1,7 @@
 # repo/packages.txt 
 
+[source](/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt)
+
 ## FORMAT 
 
 (this is 1-line but splitted here for better readability)
