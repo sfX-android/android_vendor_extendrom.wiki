@@ -38,4 +38,5 @@ set the above in 1 line like this:
 ~~~
     itsme_LATEST.apk|FDROIDREPO|app|itsme.apk;user-keys/shared|true|Launcher;Home|libfoo;libmaa|
     itsme.apk|http://dlurl.local|app|itsme.apk;PRESIGNED|false|Launcher912;Home|libfoo;libmaa|
+    itsme.apk|http://dlurl.local|app|itsme.apk;testkey|false|Launcher912;Home|libfoo;libmaa|
 ~~~
