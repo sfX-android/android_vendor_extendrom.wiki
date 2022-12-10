@@ -31,6 +31,7 @@ set the above in 1 line like this:
 - `PRESIGNED` or `<path to certs>` or any other allowed value for [LOCAL_CERTIFICATE](https://source.android.com/docs/core/ota/sign_builds#certificates-keys):
     - When using `PRESIGNED` it will be assumed the apk is already signed. 
     - When specifying `<path to certs>` that path must be available in your android sources root directory and the key must be set without an extension (e.g. `user-keys/shared` for the full filename and path `<android-sources-dir>/user-keys/shared.x509.pem`)
+    - When specifying one of the special keywords ( `testkey`, `platform`, `shared`,  `media`,  `networkstack`) ensure you are using the one matching [your needs](https://source.android.com/docs/core/ota/sign_builds#certificates-keys)
 
 ## Examples
 
