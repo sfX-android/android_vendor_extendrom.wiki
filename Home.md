@@ -1,9 +1,9 @@
 
-The major flags
+The `vendorsetup.sh` variables:
 
 * [extendrom flags](extendrom_flags)
 
-everything about the special EXTENDROM_PACKAGES flag:
+everything about the special variable `EXTENDROM_PACKAGES` (vendorsetup.sh`):
 
 * [EXTENDROM_PACKAGES](EXTENDROM_PACKAGES)
 
