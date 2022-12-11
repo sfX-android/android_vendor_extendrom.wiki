@@ -22,6 +22,15 @@ all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`)
 
 ### (**)EXTENDROM_SIGN_ALL_APKS
 
+#### TL;DR
+
+* if you do not care about **security**: _no need for this flag_
+* if you do not build for a **locked** bootloader: _no need for this flag_
+
+actually 999 of 1000 will not need/want to set this.
+
+#### About
+
 The only reason why you want to set this to `true` is VERY rare and only useful when building a ROM made for a locked bootloader. Yes this is possible for several devices like almost all Google phones but also for Oneplus and some others (but they are rare).
 
 When using a locked bootloader you could sign all your APK's with your own key which is what this flag ensures.
@@ -34,8 +43,9 @@ So actually who wants to use that flag??
 * when your device running your custom ROM has a locked bootloader
 * you are ultra paranoid and do not want to allow any updates of pre-packaged APK's
 
-**TL;DR:** <br/>
-99 of 100 humans won't enable this flag ;)
+#### Requirements
+
+when you enable this flag your own generated keys **must** be stored in the path `user-keys/` and the key `shared.x509.pem` from within that directory will be used for all APK signing. This might change in the future to be more flexible but atm it works like that.
 
 ### (***)EXTENDROM_PREROOT_BOOT
 
