@@ -28,15 +28,37 @@ set the above in 1 line like this:
 - `FDROIDREPO` (download-uri): will use the f-droid repo (or mirror) specified in `get_prebuilts.sh`
 - `LATEST` (filename. replacing a version number of an APK): instead of a specific version fetch the latest version (works for FDROID only)
       e.g. `org.fdroid.fdroid_1012003.apk` becomes `org.fdroid.fdroid_LATEST.apk`
-- `PRESIGNED` or `<path to certs>` or any other allowed value for [LOCAL_CERTIFICATE](https://source.android.com/docs/core/ota/sign_builds#certificates-keys):
-    - When using `PRESIGNED` it will be assumed the apk is already signed. 
-    - When specifying `<path to certs>` that path must be available in your android sources root directory and the key must be set without an extension (e.g. `user-keys/shared` for the full filename and path `<android-sources-dir>/user-keys/shared.x509.pem`)
-    - When specifying one of the special keywords ( `testkey`, `platform` _(attention as this gives system wide access)_, `shared`,  `media`,  `networkstack`) ensure you are using the one matching [your needs](https://source.android.com/docs/core/ota/sign_builds#certificates-keys)
+
+#### APK signing
+
+You can control how APKs get signed / or not. If you want to sign APKs you should know that if you do not set `PRODUCT_DEFAULT_DEV_CERTIFICATE` in your config all APKs which are not set to `PRESIGNED` will be signed by the android testkey. If you do not care about signing /security at all then no need to do anything. Otherwise ensure you set that flag and [create](https://source.android.com/docs/core/ota/sign_builds#manually-generating-keys) your own keys.
+
+Details about how APK signing works can be found also [here](https://github.com/sfX-android/android_vendor_extendrom/issues/23#issuecomment-1345507291).
+
+Note: a [special override flag](https://github.com/sfX-android/android_vendor_extendrom/wiki/extendrom_flags#extendrom_sign_all_apks) is also available regardless of what is set here. 
+
+The following keywords can be used for signing:
+
+|value|meaning|
+|--|--|
+|_`<leave-empty>`_|the apk will be signed with the [`DEFAULT_SYSTEM_DEV_CERTIFICATE`](https://github.com/sfX-android/android_vendor_extendrom/issues/23#issuecomment-1345507291)|
+|`PRESIGNED`|the apk is already signed and so won't get signed during build|
+|`<path to certs>`|the apk should be signed with this specific key stored in this path. note: that path must be available in your android sources root directory and the key must be set without an extension (e.g. `user-keys/shared` for the full filename and path `<android-sources-dir>/user-keys/shared.x509.pem`)|
+|`testkey` or `platform` or `shared` or `media` or `networkstack`|special [AOSP keyword](https://source.android.com/docs/core/ota/sign_builds#certificates-keys). ensure you are using the one matching your needs and beware of `platform` as this gives system wide permissions|
+
 
 ## Examples
 
 ~~~
-    itsme_LATEST.apk|FDROIDREPO|app|itsme.apk;user-keys/shared|true|Launcher;Home|libfoo;libmaa|
-    itsme.apk|http://dlurl.local|app|itsme.apk;PRESIGNED|false|Launcher912;Home|libfoo;libmaa|
-    itsme.apk|http://dlurl.local|app|itsme.apk;testkey|false|Launcher912;Home|libfoo;libmaa|
+Replace "Launcher" and "Home" modules and sign with own generated key
+itsme_LATEST.apk|FDROIDREPO|app|itsme.apk;user-keys/shared|true|Launcher;Home|libfoo;libmaa|
+
+using a pre-signed apk
+Magisk-v25.2.apk|https://github.com/topjohnwu/Magisk/releases/download/v25.2|app|Magisk.zip;PRESIGNED|false
+
+allowing platform wide access and make it a privileged app
+itsme.apk|http://dlurl.local|priv-app|itsme.apk;platform|false|MySystemApp;Home|false
+
+using DEFAULT_SYSTEM_DEV_CERTIFICATE key (i.e. simply empty here)
+itsme.apk|http://dlurl.local|app|itsme.apk;|false|Camera;Camera2|permission.xml|
 ~~~
