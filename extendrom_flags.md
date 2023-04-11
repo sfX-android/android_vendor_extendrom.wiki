@@ -6,6 +6,8 @@
 |EXTENDROM_PACKAGES|list of packages to install/handle|here you control what should be integrated in your ROM and what not. All details [here](EXTENDROM_PACKAGES)|`vendorsetup.sh`|
 |EXTENDROM_SIGN_ALL_APKS (**)|can be unset, `true` or `false`|must be `true` to sign all EXTENDROM APK's with your own key|`vendorsetup.sh`|
 |EXTENDROM_PREROOT_BOOT (***)|can be unset or `true`|must be `true` to activate patching a boot.img with MAGISK|`vendorsetup.sh`|
+|EXTENDROM_BOOT_DEBUG|can be unset or `true`|set to `true` if you want to activate the boot debugger|`vendorsetup.sh` or `<device>.mk`|
+|EXTENDROM_DEBUG_PATH|must be set when `EXTENDROM_BOOT_DEBUG= true`|the full path where logs get saved to|`vendorsetup.sh` or `<device>.mk`|
 
 note:<br/>
 all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`)
@@ -103,3 +105,27 @@ some notes:
 * When it comes to AVB / dm-verity it is important to set the pre-root script BEFORE adding the hash footer (obviously). The result is a boot image accepted by a locked bootloader **(when your bootloader supports custom ROMs / keys**) which means you can use a custom ROM + MAGISK and all that on a fully locked device.. 
 * The given mkbookimg.mk example also contains a block for using a prebuilt recovery which is not in scope of this documentation so you likely need to change that block completely (check your `build/core/Makefile` again)
 * last but not least the example file handles rooting or not rooting automatically depending if the flag `EXTENDROM_PREROOT_BOOT = true` has been set or not. If you always wanna root you can leave out that part ofc (but the flag needs to be set always).
+
+### EXTENDROM_BOOT_DEBUG
+
+Requires: `EXTENDROM_DEBUG_PATH=</path/to/debug/dir>`
+
+If you are **NOT** using encryption (FBE or FDE) you can basically choose any path you wish for EXTENDROM_DEBUG_PATH.
+When you are trying to debug encrypted devices though you might have to choose a proper path so you can access
+it later when boot fails.
+
+Depending on which Android version you build on there are several options to set **EXTENDROM_DEBUG_PATH** on encrypted devices:
+
+**Android 9** and lower hard coded encryption exceptions here:
+- https://cs.android.com/android/platform/superproject/+/android-9.0.0_r34:system/extras/ext4_utils/ext4_crypt_init_extensions.cpp;l=85-94
+  - e.g. `/data/data`, `/data/user` etc
+
+**Android 10** hard coded encryption exceptions here:
+- https://cs.android.com/android/platform/superproject/+/android-10.0.0_r18:system/extras/libfscrypt/fscrypt_init_extensions.cpp;l=83-95
+  - e.g. `/data/data`, `/data/user` etc
+
+**Android 11** and later:
+- here things become easy finally. The debug path can be handled directly within init and the mkdir command (encryption=None)
+that means you can basically use any path which is writable at boot time.
+- While you are free to choose any here it is recommended setting `EXTENDROM_DEBUG_PATH=/data/debug` for A11 and later.<br/>
+- Note: extendrom will automatically ensure that `EXTENDROM_DEBUG_PATH` will **NOT** get encrypted so you can access it via recovery.
