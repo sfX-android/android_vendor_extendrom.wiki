@@ -1,55 +1,42 @@
+# Note
+
+all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`)
+
+# Flags
+
+* [ENABLE_EXTENDROM](ENABLE_EXTENDROM)
+* [EXTENDROM_PACKAGES](EXTENDROM_PACKAGES)
+* [EXTENDROM_PREROOT_BOOT](EXTENDROM_PREROOT_BOOT)
+* [EXTENDROM_BOOT_DEBUG](EXTENDROM_BOOT_DEBUG)
+* [EXTENDROM_DEBUG_PATH](EXTENDROM_BOOT_DEBUG)
+
+
+* [EOS_GESTURES (DEPRECATED)]()
+* [EXTENDROM_SIGN_ALL_APKS (DEPRECATED)]()
+
+
+## ENABLE_EXTENDROM
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
 |ENABLE_EXTENDROM|can be unset, `true` or `false`|must be `true` to activate using vendor/extendrom|`vendorsetup.sh` or `<device>.mk`|
-|EOS_GESTURES(*)|can be unset, `true` or `false`|must be `true`to enable gesture support for /e/ OS|`vendorsetup.sh`|
+
+This actually enables extendrom. Even when included in your device.mk this flag must be set to `true` to actually activate extendrom. This ensures that you can easily switch and control wether you want to use extendrom or not - while keeping all other config flags intact.
+
+## EXTENDROM_PACKAGES
+
+|flag|values|meaning|where to configure|
+|--|--|--|--|
 |EXTENDROM_PACKAGES|list of packages to install/handle|here you control what should be integrated in your ROM and what not. All details [here](EXTENDROM_PACKAGES)|`vendorsetup.sh`|
-|EXTENDROM_SIGN_ALL_APKS (**)|can be unset, `true` or `false`|must be `true` to sign all EXTENDROM APK's with your own key|`vendorsetup.sh`|
-|EXTENDROM_PREROOT_BOOT (***)|can be unset or `true`|must be `true` to activate patching a boot.img with MAGISK|`vendorsetup.sh`|
 
-note:<br/>
-all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`)
+One of the most used flags (imho), here you set which app packages you want to add or remove.
 
 
-### (*)EOS_GESTURES
+## EXTENDROM_PREROOT_BOOT
 
-1. The current implementation is "just" a workaround and not a fix. When enabled _TrebuchetQuickStep_ will be included as an activity recents provider as the /e/ launcher (BLISS) does not provide it. That means: when you enable this you **will get Trebuchet as a Launcher in any case ON TOP of BLISS** (i.e. you will have 2 Launchers in your ROM and get asked on very first start which to choose) - there is no way around it (yet). I mean sure.. there is a way: you can use another Launcher as your default launcher and use an overlay to set it hard-coded to that one but thats out of scope here and is too less flexible.
-1. The recents provider is implemented by an overlay which respects your home launcher. While BLISS will just work as well you could also install any other Launcher and it will work there as well.
-1. in order to use that flag you actually need to add this to your manifest:
-~~~
-<project path="packages/apps/Trebuchet" name="LineageOS/android_packages_apps_Trebuchet" remote="github" revision="lineage-<version>" />
-~~~
-
-### (**)EXTENDROM_SIGN_ALL_APKS
-
-#### TL;DR
-
-* if you do not care about **security**: _no need for this flag_
-* if you do not build for a **locked** bootloader: _no need for this flag_
-
-actually 999 of 1000 will not need/want to set this.
-
-#### About
-
-The only reason why you want to set this to `true` is VERY rare and only useful when building a ROM made for a locked bootloader. Yes this is possible for several devices like almost all Google phones but also for Oneplus and some others (but they are rare).
-
-When using a locked bootloader you could sign all your APK's with your own key which is what this flag ensures.
-
-This comes with a (big) disadvantage: Keep in mind that APK's which are included in your ROM for locked devices means they cannot be updated other then with your ROM. If you include F-Droid and want to update it it will be rejected as the signing keys are different.
-
-So actually who wants to use that flag?? 
-
-(**both** must apply)
-* when your device running your custom ROM has a locked bootloader
-* you are ultra paranoid and do not want to allow any updates of pre-packaged APK's
-
-#### Requirements
-
-when you enable this flag your own generated keys **must** be stored in the path `user-keys/` and the key `shared.x509.pem` from within that directory will be used for all APK signing. This might change in the future to be more flexible but atm it works like that.
-
-### (***)EXTENDROM_PREROOT_BOOT
-
-#### About
+|flag|values|meaning|where to configure|
+|--|--|--|--|
+|EXTENDROM_PREROOT_BOOT|can be unset or `true`|must be `true` to activate patching a boot.img with MAGISK|`vendorsetup.sh`|
 
 _**Pre-rooting with MAGISK seemingless within the AOSP build process while keeping AVB / DM-VERITY intact !**_
 
@@ -106,12 +93,12 @@ some notes:
 
 ### EXTENDROM_BOOT_DEBUG
 
-Enables a logcat debugger running as early as possible to catch boot errors, early sepolicy denials and any other issues which might occur during boot. Keep in mind that on non-`eng` builds you will be too late usually when you do `adb logcat` while booting. The logcat buffer get overwritten too quickly - especially on recurring and multiple crashes during boot etc.
-
 |flag|values|meaning|where to configure|
 |--|--|--|--|
 |EXTENDROM_BOOT_DEBUG|can be unset or `true`|set to `true` if you want to activate the boot debugger|`vendorsetup.sh` or `<device>.mk`|
 |EXTENDROM_DEBUG_PATH|must be set when `EXTENDROM_BOOT_DEBUG= true`|the full path where logs get saved to|`vendorsetup.sh` or `<device>.mk`|
+
+Enables a logcat debugger running as early as possible to catch boot errors, early sepolicy denials and any other issues which might occur during boot. Keep in mind that on non-`eng` builds you will be too late usually when you do `adb logcat` while booting. The logcat buffer get overwritten too quickly - especially on recurring and multiple crashes during boot etc.
 
 If you are **NOT** using encryption (FBE or FDE) you can basically choose any path you wish for EXTENDROM_DEBUG_PATH.
 When you are trying to debug encrypted devices though you might have to choose a proper path so you can access
@@ -132,3 +119,48 @@ Depending on which Android version you build on there are several options to set
 that means you can basically use any path which is writable at boot time.
 - While you are free to choose any here it is recommended setting `EXTENDROM_DEBUG_PATH=/data/debug` for A11 and later.<br/>
 - Note: extendrom will automatically ensure that `EXTENDROM_DEBUG_PATH` will **NOT** get encrypted so you can access it via recovery.
+
+----
+
+#### EOS_GESTURES (DEPRECATED)
+
+|flag|values|meaning|where to configure|
+|--|--|--|--|
+|EOS_GESTURES|can be unset, `true` or `false`|must be `true`to enable gesture support for /e/ OS|`vendorsetup.sh`|
+
+**note:** Gesture support finally made it into /e/ OS so this flag is usually not required anymore.
+
+
+1. The current implementation is "just" a workaround and not a fix. When enabled _TrebuchetQuickStep_ will be included as an activity recents provider as the /e/ launcher (BLISS) does not provide it. That means: when you enable this you **will get Trebuchet as a Launcher in any case ON TOP of BLISS** (i.e. you will have 2 Launchers in your ROM and get asked on very first start which to choose) - there is no way around it (yet). I mean sure.. there is a way: you can use another Launcher as your default launcher and use an overlay to set it hard-coded to that one but thats out of scope here and is too less flexible.
+1. The recents provider is implemented by an overlay which respects your home launcher. While BLISS will just work as well you could also install any other Launcher and it will work there as well.
+1. in order to use that flag you actually need to add this to your manifest:
+~~~
+<project path="packages/apps/Trebuchet" name="LineageOS/android_packages_apps_Trebuchet" remote="github" revision="lineage-<version>" />
+~~~
+
+#### EXTENDROM_SIGN_ALL_APKS (DEPRECATED)
+
+|flag|values|meaning|where to configure|
+|--|--|--|--|
+|EXTENDROM_SIGN_ALL_APKS|can be unset, `true` or `false`|must be `true` to sign all EXTENDROM APK's with your own key|`vendorsetup.sh`|
+
+* if you do not care about **security**: _no need for this flag_
+* if you do not build for a **locked** bootloader: _no need for this flag_
+
+actually **999 of 1000** will **not** need/want to set this.
+
+The only reason why you want to set this to `true` is VERY rare and only useful when building a ROM made for a locked bootloader. Yes this is possible for several devices like almost all Google phones but also for Oneplus and some others (but they are rare).
+
+When using a locked bootloader you could sign all your APK's with your own key which is what this flag ensures.
+
+This comes with a (big) disadvantage: Keep in mind that APK's which are included in your ROM for locked devices means they cannot be updated other then with your ROM. If you include F-Droid and want to update it it will be rejected as the signing keys are different.
+
+So actually who wants to use that flag?? 
+
+(**both** must apply)
+* when your device running your custom ROM has a locked bootloader
+* you are ultra paranoid and do not want to allow any updates of pre-packaged APK's
+
+##### Requirements
+
+when you enable this flag your own generated keys **must** be stored in the path `user-keys/` and the key `shared.x509.pem` from within that directory will be used for all APK signing. This might change in the future to be more flexible but atm it works like that.
