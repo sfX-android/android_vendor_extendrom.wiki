@@ -6,8 +6,6 @@
 |EXTENDROM_PACKAGES|list of packages to install/handle|here you control what should be integrated in your ROM and what not. All details [here](EXTENDROM_PACKAGES)|`vendorsetup.sh`|
 |EXTENDROM_SIGN_ALL_APKS (**)|can be unset, `true` or `false`|must be `true` to sign all EXTENDROM APK's with your own key|`vendorsetup.sh`|
 |EXTENDROM_PREROOT_BOOT (***)|can be unset or `true`|must be `true` to activate patching a boot.img with MAGISK|`vendorsetup.sh`|
-|EXTENDROM_BOOT_DEBUG|can be unset or `true`|set to `true` if you want to activate the boot debugger|`vendorsetup.sh` or `<device>.mk`|
-|EXTENDROM_DEBUG_PATH|must be set when `EXTENDROM_BOOT_DEBUG= true`|the full path where logs get saved to|`vendorsetup.sh` or `<device>.mk`|
 
 note:<br/>
 all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`)
@@ -107,8 +105,10 @@ some notes:
 * last but not least the example file handles rooting or not rooting automatically depending if the flag `EXTENDROM_PREROOT_BOOT = true` has been set or not. If you always wanna root you can leave out that part ofc (but the flag needs to be set always).
 
 ### EXTENDROM_BOOT_DEBUG
-
-Requires: `export EXTENDROM_DEBUG_PATH=</path/to/debug/dir>`
+|flag|values|meaning|where to configure|
+|--|--|--|--|
+|EXTENDROM_BOOT_DEBUG|can be unset or `true`|set to `true` if you want to activate the boot debugger|`vendorsetup.sh` or `<device>.mk`|
+|EXTENDROM_DEBUG_PATH|must be set when `EXTENDROM_BOOT_DEBUG= true`|the full path where logs get saved to|`vendorsetup.sh` or `<device>.mk`|
 
 If you are **NOT** using encryption (FBE or FDE) you can basically choose any path you wish for EXTENDROM_DEBUG_PATH.
 When you are trying to debug encrypted devices though you might have to choose a proper path so you can access
