@@ -161,6 +161,6 @@ So actually who wants to use that flag??
 * when your device running your custom ROM has a locked bootloader
 * you are ultra paranoid and do not want to allow any updates of pre-packaged APK's
 
-##### Requirements
+**Requirements**
 
 when you enable this flag your own generated keys **must** be stored in the path `user-keys/` and the key `shared.x509.pem` from within that directory will be used for all APK signing. This might change in the future to be more flexible but atm it works like that.
