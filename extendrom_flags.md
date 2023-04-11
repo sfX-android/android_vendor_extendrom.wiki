@@ -122,6 +122,10 @@ that means you can basically use any path which is writable at boot time.
 
 ----
 
+# DEPRECATED
+
+The following flags should not be used anymore and they might be removed at any time
+
 #### EOS_GESTURES (DEPRECATED)
 
 |flag|values|meaning|where to configure|
