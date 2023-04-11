@@ -114,7 +114,7 @@ If you are **NOT** using encryption (FBE or FDE) you can basically choose any pa
 When you are trying to debug encrypted devices though you might have to choose a proper path so you can access
 it later when boot fails.
 
-Depending on which Android version you build on there are several options to set **EXTENDROM_DEBUG_PATH** on encrypted devices:
+Depending on which Android version you build on there are several options to set **EXTENDROM_DEBUG_PATH** on _encrypted_ devices:
 
 **Android 9** and lower hard coded encryption exceptions here:
 - https://cs.android.com/android/platform/superproject/+/android-9.0.0_r34:system/extras/ext4_utils/ext4_crypt_init_extensions.cpp;l=85-94
