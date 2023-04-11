@@ -91,7 +91,7 @@ some notes:
 * The given mkbookimg.mk example also contains a block for using a prebuilt recovery which is not in scope of this documentation so you likely need to change that block completely (check your `build/core/Makefile` again)
 * last but not least the example file handles rooting or not rooting automatically depending if the flag `EXTENDROM_PREROOT_BOOT = true` has been set or not. If you always wanna root you can leave out that part ofc (but the flag needs to be set always).
 
-### EXTENDROM_BOOT_DEBUG
+## EXTENDROM_BOOT_DEBUG
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
