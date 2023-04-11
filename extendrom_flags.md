@@ -108,7 +108,7 @@ some notes:
 
 ### EXTENDROM_BOOT_DEBUG
 
-Requires: `EXTENDROM_DEBUG_PATH=</path/to/debug/dir>`
+Requires: `export EXTENDROM_DEBUG_PATH=</path/to/debug/dir>`
 
 If you are **NOT** using encryption (FBE or FDE) you can basically choose any path you wish for EXTENDROM_DEBUG_PATH.
 When you are trying to debug encrypted devices though you might have to choose a proper path so you can access
