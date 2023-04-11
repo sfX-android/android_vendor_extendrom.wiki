@@ -10,6 +10,7 @@ all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`)
 * [EXTENDROM_BOOT_DEBUG](#EXTENDROM_BOOT_DEBUG)
 * [EXTENDROM_DEBUG_PATH](#EXTENDROM_BOOT_DEBUG)
 
+----
 
 * [EOS_GESTURES (DEPRECATED)](extendrom_flags#eos_gestures-deprecated)
 * [EXTENDROM_SIGN_ALL_APKS (DEPRECATED)](extendrom_flags#EXTENDROM_SIGN_ALL_APKS-deprecated)
