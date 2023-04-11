@@ -105,6 +105,9 @@ some notes:
 * last but not least the example file handles rooting or not rooting automatically depending if the flag `EXTENDROM_PREROOT_BOOT = true` has been set or not. If you always wanna root you can leave out that part ofc (but the flag needs to be set always).
 
 ### EXTENDROM_BOOT_DEBUG
+
+Enables a logcat debugger running as early as possible to catch boot errors, early sepolicy denials and any other issues which might occur during boot. Keep in mind that on non-`eng` builds you will be too late usually when you do `adb logcat` while booting. The logcat buffer get overwritten too quickly - especially on recurring and multiple crashes during boot etc.
+
 |flag|values|meaning|where to configure|
 |--|--|--|--|
 |EXTENDROM_BOOT_DEBUG|can be unset or `true`|set to `true` if you want to activate the boot debugger|`vendorsetup.sh` or `<device>.mk`|
