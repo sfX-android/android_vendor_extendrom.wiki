@@ -110,22 +110,24 @@ If you are **NOT** using encryption (FBE or FDE) you can basically choose any pa
 When you are trying to debug encrypted devices though you might have to choose a proper path so you can access
 it later when boot fails.
 
-`EXTENDROM_BOOT_DEBUG` comes with sepolicies so supports `selinux=enforcing` builds.
+`EXTENDROM_BOOT_DEBUG` comes with all required sepolicies so supports `selinux=enforcing` builds.
 
 Depending on which Android version you build on there are several options to set **EXTENDROM_DEBUG_PATH** on _encrypted_ devices:
 
 **Android 9** and lower hard coded encryption exceptions here:
 - https://cs.android.com/android/platform/superproject/+/android-9.0.0_r34:system/extras/ext4_utils/ext4_crypt_init_extensions.cpp;l=85-94
-  - e.g. `/data/data`, `/data/user` etc
+  - e.g. `/data/data`, `/data/user` etc. 
+  - Recommended setting: `export EXTENDROM_DEBUG_PATH=/data/data/debug`
 
 **Android 10** hard coded encryption exceptions here:
 - https://cs.android.com/android/platform/superproject/+/android-10.0.0_r18:system/extras/libfscrypt/fscrypt_init_extensions.cpp;l=83-95
   - e.g. `/data/data`, `/data/user` etc
+  - Recommended setting: `export EXTENDROM_DEBUG_PATH=/data/data/debug`
 
 **Android 11** and later:
 - here things become easy finally. The debug path can be handled directly within init and the mkdir command (encryption=None)
 that means you can basically use any path which is writable at boot time.
-- While you are free to choose any here it is recommended setting `EXTENDROM_DEBUG_PATH=/data/debug` for A11 and later.<br/>
+- While you are free to choose any it is recommended setting `export EXTENDROM_DEBUG_PATH=/data/debug` for A11 and later.<br/>
 - Note: extendrom will automatically ensure that `EXTENDROM_DEBUG_PATH` will **NOT** get encrypted so you can access it via recovery.
 
 ----
