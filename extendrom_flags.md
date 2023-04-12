@@ -16,6 +16,8 @@ all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`) when using `vendors
 
 ## ENABLE_EXTENDROM
 
+**Current state:** `stable`
+
 |flag|values|meaning|where to configure|
 |--|--|--|--|
 |ENABLE_EXTENDROM|can be unset, `true` or `false`|must be `true` to activate using vendor/extendrom|`vendorsetup.sh` or `<device>.mk`|
@@ -23,6 +25,8 @@ all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`) when using `vendors
 This actually enables extendrom. Even when included in your device.mk this flag must be set to `true` to actually activate extendrom. This ensures that you can easily switch and control wether you want to use extendrom or not - while keeping all other config flags intact.
 
 ## EXTENDROM_PACKAGES
+
+**Current state:** `stable`
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
@@ -32,6 +36,8 @@ One of the most used flags (imho), here you set which app packages you want to a
 
 
 ## EXTENDROM_PREROOT_BOOT
+
+**Current state:** `stable`
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
@@ -92,6 +98,8 @@ some notes:
 
 ## EXTENDROM_BOOT_DEBUG
 
+**Current state:** `testing` (only available in `testing` branch)
+
 |flag|values|meaning|where to configure|
 |--|--|--|--|
 |EXTENDROM_BOOT_DEBUG|can be unset or `true`|set to `true` if you want to activate the boot debugger|`vendorsetup.sh` or `<device>.mk`|
@@ -127,6 +135,8 @@ The following flags should not be used anymore and they might be removed at any 
 
 #### EOS_GESTURES (DEPRECATED)
 
+**Current state:** `deprecated`
+
 |flag|values|meaning|where to configure|
 |--|--|--|--|
 |EOS_GESTURES|can be unset, `true` or `false`|must be `true`to enable gesture support for /e/ OS|`vendorsetup.sh`|
@@ -142,6 +152,8 @@ The following flags should not be used anymore and they might be removed at any 
 ~~~
 
 #### EXTENDROM_SIGN_ALL_APKS (DEPRECATED)
+
+**Current state:** `deprecated`
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
