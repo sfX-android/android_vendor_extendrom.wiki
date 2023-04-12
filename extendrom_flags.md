@@ -13,7 +13,6 @@ all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`) when using `vendors
 * [EOS_GESTURES (DEPRECATED)](extendrom_flags#eos_gestures-deprecated)
 * [EXTENDROM_SIGN_ALL_APKS (DEPRECATED)](extendrom_flags#EXTENDROM_SIGN_ALL_APKS-deprecated)
 
-
 ## ENABLE_EXTENDROM
 
 **Current state:** `stable`
@@ -166,17 +165,14 @@ The following flags should not be used anymore and they might be removed at any 
 
 actually **999 of 1000** will **not** need/want to set this.
 
-The only reason why you want to set this to `true` is VERY rare and only useful when building a ROM made for a locked bootloader. Yes this is possible for several devices like almost all Google phones but also for Oneplus and some others (but they are rare).
+The only reason why you want to set this to `true` is VERY rare and only useful when building a custom OS which you want to complete lock down to limit users. When using this flag a user cannot update any of the extendrom packages set without a new version of your OS. This can be seen as a security feature (or the opposite) as long as you provide regular OS upgrades including app updates (e.g. by OTA).
 
-When using a locked bootloader you could sign all your APK's with your own key which is what this flag ensures.
+So this means: If you include F-Droid and want to update it it will be rejected as the signing keys are different.
 
-This comes with a (big) disadvantage: Keep in mind that APK's which are included in your ROM for locked devices means they cannot be updated other then with your ROM. If you include F-Droid and want to update it it will be rejected as the signing keys are different.
+So actually who wants to use that flag?
 
-So actually who wants to use that flag?? 
-
-(**both** must apply)
-* when your device running your custom ROM has a locked bootloader
-* you are ultra paranoid and do not want to allow any updates of pre-packaged APK's
+* when you are paranoid, your device running your custom OS has a locked bootloader and you want to prevent app updates of extendrom packages
+* or you (just) do not want to allow any updates of pre-packaged APK's because ...?!
 
 **Requirements**
 
