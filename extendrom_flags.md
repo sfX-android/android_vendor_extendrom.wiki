@@ -117,12 +117,12 @@ Depending on which Android version you build on there are several options to set
 **Android 9** and lower hard coded encryption exceptions here:
 - https://cs.android.com/android/platform/superproject/+/android-9.0.0_r34:system/extras/ext4_utils/ext4_crypt_init_extensions.cpp;l=85-94
   - e.g. `/data/data`, `/data/user` etc. 
-  - Recommended setting: `export EXTENDROM_DEBUG_PATH=/data/data/debug`
+  - Recommended setting: `export EXTENDROM_DEBUG_PATH=/data/user/debug`
 
 **Android 10** hard coded encryption exceptions here:
 - https://cs.android.com/android/platform/superproject/+/android-10.0.0_r18:system/extras/libfscrypt/fscrypt_init_extensions.cpp;l=83-95
   - e.g. `/data/data`, `/data/user` etc
-  - Recommended setting: `export EXTENDROM_DEBUG_PATH=/data/data/debug`
+  - Recommended setting: `export EXTENDROM_DEBUG_PATH=/data/user/debug`
 
 **Android 11** and later:
 - here things become easy finally. The debug path can be handled directly within init and the mkdir command (encryption=None)
