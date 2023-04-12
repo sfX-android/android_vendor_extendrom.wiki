@@ -1,8 +1,6 @@
-# Note
+# extendrom flags
 
-all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`)
-
-# Flags
+all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`) when using `vendorsetup.sh`
 
 * [ENABLE_EXTENDROM](#ENABLE_EXTENDROM)
 * [EXTENDROM_PACKAGES](#EXTENDROM_PACKAGES)
