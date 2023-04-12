@@ -1,4 +1,4 @@
-# extendrom flags
+# Available flags
 
 all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`) when using `vendorsetup.sh`
 
