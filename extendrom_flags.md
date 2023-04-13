@@ -106,9 +106,11 @@ some notes:
 
 Enables a logcat debugger running as early as possible to catch boot errors, early sepolicy denials and any other issues which might occur during boot. Keep in mind that on non-`eng` builds you will be too late usually when you do `adb logcat` while booting. The logcat buffer get overwritten too quickly - especially on recurring and multiple crashes during boot etc.
 
-If you are **NOT** using encryption (FBE or FDE) you can basically choose any path you wish for `EXTENDROM_DEBUG_PATH`.
-When you are trying to debug encrypted devices though you might have to choose a proper path so you can access
+If you are **NOT** using encryption (_FBE*_) you can basically choose any path you wish for `EXTENDROM_DEBUG_PATH`.
+When you are trying to debug (_FBE*_) encrypted devices though you might have to choose a proper path so you can access
 it later when boot fails.
+
+_*FBE: File Base Encryption. If your device uses the now deprecated FDE (Full Disk Encryption) the `EXTENDROM_DEBUG_PATH` should go to e.g. /cache as due to the nature of FDE there is no exclusion of paths possible - obviously_
 
 `EXTENDROM_BOOT_DEBUG` comes with all required sepolicies so supports `selinux=enforcing` builds.
 
