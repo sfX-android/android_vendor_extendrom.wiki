@@ -110,10 +110,11 @@ Enables a logcat debugger running as early as possible to catch boot errors, ear
 
 Just set `export EXTENDROM_BOOT_DEBUG=true` and you are good to go. Actually nothing else is needed. This should support encrypted devices and `selinux=enforcing` out of the box without any changes. 
 
-Note1: `EXTENDROM_DEBUG_PATH` cannot be accessed by a regular user so you need either root or a recovery allowing to pull the logs later.<br/>
-Note2: The default `EXTENDROM_DEBUG_PATH` will **NOT** get encrypted when using FBE* so you can access it via recovery.
+**Note1:** `EXTENDROM_DEBUG_PATH` cannot be accessed by a regular user so you need either root or a recovery allowing to pull the logs later.<br/>
+**Note2:** The default `EXTENDROM_DEBUG_PATH` will **NOT** get encrypted when using FBE* so you can access it via recovery.<br/>
+**Note3:** If you are using FDE* and you want to debug e.g. the encryption process set `export EXTENDROM_DEBUG_PATH=/cache/debug`. This path is also fully supported when `selinux=enforcing`. The reason why `/cache/debug` is **not** the default (anymore) is that some devices have a very small cache partition which then causes unexpected crashes.
 
-_*FBE: File Base Encryption. If your device uses the (now deprecated) FDE (Full Disk Encryption) method the `EXTENDROM_DEBUG_PATH` should go to e.g. `/cache `as due to the nature of FDE there is no exclusion of paths possible - obviously_
+_*FBE = "File Based Encryption". FDE = "Full Disk Encryption". If your device uses the (now deprecated) FDE method the `EXTENDROM_DEBUG_PATH` should go to e.g. `/cache/debug` as due to the nature of FDE there is no exclusion of paths possible_
 
 ### Changing `EXTENDROM_DEBUG_PATH`
 
