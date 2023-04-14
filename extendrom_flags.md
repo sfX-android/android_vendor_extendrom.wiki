@@ -104,7 +104,7 @@ some notes:
 |EXTENDROM_BOOT_DEBUG|can be unset or `true`|set to `true` if you want to activate the boot debugger|`vendorsetup.sh` or `<device>.mk`|
 |EXTENDROM_DEBUG_PATH|set this only when you need to override the default*|the full path where logs get saved to|`vendorsetup.sh` or `<device>.mk`|
 
-*Default path for `EXTENDROM_DEBUG_PATH`: **/data/vendor_de/debug/**
+_*Default path for `EXTENDROM_DEBUG_PATH`:_ **/data/vendor_de/debug/**
 
 Enables a logcat debugger running as early as possible to catch boot errors, early sepolicy denials and any other issues which might occur during boot. Keep in mind that on non-`eng` builds you will be too late usually when you do `adb logcat` while booting. The logcat buffer get overwritten too quickly - especially on recurring crashes during boot etc.
 
