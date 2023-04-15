@@ -142,10 +142,10 @@ Depending on which Android version you build on there are several options to set
   - Recommended setting: _keep the default (see above)_
 
 **Android 11** and later:
-- here things become easy finally. The debug path can be handled directly within init and the mkdir command (encryption=None)
+- here things become easy finally. The debug path can be handled directly within init and the `mkdir` [command](https://android.googlesource.com/platform/system/core/+/refs/heads/android11-release/init/README.md#commands) (`encryption=None`)
 that means you can basically use any path which is writable at boot time.
-- While you are free to choose any it is recommended setting `export EXTENDROM_DEBUG_PATH=/data/vendor_de/debug` even for A11 and later. This way you don't have to care about selinux and such.<br/>
-- Note: For Anndroid 11 and later extendrom will automatically ensure that whatever path you use as `EXTENDROM_DEBUG_PATH` that it will **NOT** get encrypted - so you can access it via recovery.
+- While you are free to choose any it is recommended setting `export EXTENDROM_DEBUG_PATH=/data/vendor_de/debug` even for A11 and later. This way you don't have to care about selinux.<br/>
+- Note: For Android 11 and later extendrom will automatically ensure that whatever path you use as `EXTENDROM_DEBUG_PATH` it will **NOT** get encrypted - so you can access it via recovery.
 
 ----
 
