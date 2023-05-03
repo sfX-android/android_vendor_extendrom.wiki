@@ -36,7 +36,8 @@ One of the most used flags (imho), here you set which app packages you want to a
 
 ## EXTENDROM_PREROOT_BOOT
 
-**Current state:** `stable`
+**Current state:** `stable` (branch `main` and any `magisk_xx`) <br/>
+**Current state:** `testing` (branch `testing_magisk-ng`) -> see [here](EXTENDROM_PREROOT_BOOT-NG)
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
