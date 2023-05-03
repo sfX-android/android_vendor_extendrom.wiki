@@ -38,11 +38,11 @@ so choose e.g. `magisk_v24` to get the latest v24 magisk release or `magisk_v20`
 
 * `EXTENDROM_PREROOT_BOOT = true`
 * `EXTENDROM_PACKAGES = Magisk | SignMagisk`
-* `MAGISK_TARGET_ARCH=arm` -> OPTIONAL: when using 32bit devices (ONLY then)*
+* `MAGISK_TARGET_ARCH=arm` -> OPTIONAL: when using 32-bit devices (ONLY then)*
 
 _(*)note: `MAGISK_TARGET_ARCH` will be parsed when set in your `vendorsetup.sh` or specified as env variable._
 _It can be `arm` or `arm64` which will copy the correct libs according to whats specified._
-_If unset the default is expecting `arm64` - so ensure you set it for 32bit devices (see above)!_
+_If unset the default is expecting `arm64` - so ensure you set it for 32-bit devices (see above)!_
 
 Note: There is no custom mkbootimg.mk required anymore! This is included in extendrom from now on.
 
