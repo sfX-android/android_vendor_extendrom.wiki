@@ -12,7 +12,7 @@ Important: This has been tested on the A/B device OnePlus 7T pro (hotdog) only! 
 
 #### Technical background (how does it work)
  
-1. when executing `vendor/extendrom/get_prebuilts.sh` the [specified](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt) Magisk version will be downloaded, extracted and all necessary components moved to a temporary patch dir (out/.magisk)
+1. when executing `vendor/extendrom/er.sh` the [specified](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt) Magisk version will be downloaded, extracted and all necessary components moved to a temporary patch dir (out/.magisk)
 1. When building your ROM a completely unmodified [magisk boot_patch.sh](https://github.com/topjohnwu/Magisk/blob/master/scripts/boot_patch.sh) will be executed (also a completely unmodified [utils_functions.sh](https://github.com/topjohnwu/Magisk/blob/master/scripts/util_functions.sh) gets included) which actually does the patching of your boot.img like the Magisk App would do.
 
 #### Choose the right extendrom branch
