@@ -1,4 +1,8 @@
-# WARNING
+## EXTENDROM_PREROOT_BOOT
+
+**Current state:** `testing` (branch `testing_magisk-ng`)
+
+### WARNING
 
 This is currently **WIP** and so the following might not work or is not current and ofc all without any guarantees ;)
 
@@ -8,13 +12,12 @@ This might or might not replace `EXTENDROM_PREROOT_BOOT` in its whole while ther
 
 This branch also contains some important fixes which might causes issues in the past where pre-rooting wasn't working properly.
 
-## EXTENDROM_PREROOT_BOOT
-
-**Current state:** `testing` (branch `testing_magisk-ng`)
+### Flags
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
 |EXTENDROM_PREROOT_BOOT|can be unset or `true`|must be `true` to activate patching a boot.img with MAGISK|`vendorsetup.sh`|
+|EXTENDROM_PACKAGES|one of (mutually exclusive):<br/>`Magisk, SignMagisk, Magisk_vXX.xx or SignMagisk_vXX.xx`| specify the Magisk type and version|`vendorsetup.sh`|
 
 _**Pre-rooting with MAGISK seemingless within the AOSP build process while keeping AVB / DM-VERITY intact !**_
 
