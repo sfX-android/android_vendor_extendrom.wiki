@@ -34,8 +34,8 @@ This comes with a disadvantage: if you need a custom bootimg makefile `BOARD_CUS
 * `EXTENDROM_PREROOT_BOOT = true`
 * `EXTENDROM_PACKAGES = Magisk | SignMagisk | Magisk_vXX.xx | SignMagisk_vXX.xx`
 
-When choosing just `Magisk|SignMagisk` in `EXTENDROM_PACKAGES` you will always get the latest (supported) Magisk release.
-If you want a specific version set it accordingly to the wanted version in `EXTENDROM_PACKAGES`.
+When choosing just `Magisk|SignMagisk` in `EXTENDROM_PACKAGES` you will always get the latest ([supported](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt)) Magisk release.
+If you want a specific version set it accordingly to any of the [supported](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt) versions in `EXTENDROM_PACKAGES`.
 
 Examples:
 - `EXTENDROM_PACKAGES="Magisk"`
