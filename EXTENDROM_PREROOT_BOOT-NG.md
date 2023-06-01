@@ -30,7 +30,7 @@ Important: This has been tested on the A/B device OnePlus 7T pro (hotdog) only!
 
 Note: There is no custom mkbootimg.mk required anymore! This is included in extendrom from now on.
 
-This comes with a disadvantage: if you need a custom bootimg makefile `BOARD_CUSTOM_BOOTIMG_MK := xxxxxxx` in your `BoardConfig.mk` then you need to adjust it manually. There is no generic way to solve this but check out the extendrom make file [here](https://github.com/sfX-android/android_vendor_extendrom/blob/testing_magisk-ng/preroot_bootimg.mk) and the old guide explaining everything needed [here](EXTENDROM_PREROOT_BOOT)
+This comes with a disadvantage: if you **need** a custom bootimg makefile `BOARD_CUSTOM_BOOTIMG_MK := xxxxxxx` in your `BoardConfig.mk` then you need to adjust it manually as before. There is no generic way to solve this but check out the extendrom make file [here](https://github.com/sfX-android/android_vendor_extendrom/blob/testing_magisk-ng/preroot_bootimg.mk) and the old guide explaining everything needed [here](EXTENDROM_PREROOT_BOOT)
 
 #### Required flags (`device/<vendor>/<model>/vendorsetup.sh`)
 
