@@ -72,6 +72,8 @@ There are multiple reasons for that:
 - `/mnt/vendor/persist` or `/persist` are usually quite small but your only chance to get logs when you cannot decrypt `/data`
 - during e.g. the (force) encryption process `/cache` gets **cleared** so you will loose the most important and related logs
 
+#### Do I need to change `EXTENDROM_DEBUG_PATH` or not?
+
 So what you choose here depends on 3 simple questions:
 
 1. do you want to debug encryption?
