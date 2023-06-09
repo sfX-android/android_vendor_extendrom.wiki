@@ -9,10 +9,10 @@ _[1] might work on lower and/or higher Android versions, too but that is unteste
 |--|--|--|--|--|
 |**required**|EXTENDROM_BOOT_DEBUG|can be unset or `true`|set to `true` if you want to activate the boot debugger|`vendorsetup.sh` or `<device>.mk`|
 |optional|EXTENDROM_DEBUG_PATH|set this only when you need to override the default*|the base path where logs get saved to<br/>**note:** this path will always get the suffix `boot_debug/` so just specify the main path|`vendorsetup.sh` or `<device>.mk`|
-|optional|EXTENDROM_DEBUG_PATH_SIZE_FULL|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the unfiltered log|`vendorsetup.sh` or `<device>.mk`|
-|optional|EXTENDROM_DEBUG_PATH_SIZE_CRASH|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the crash log|`vendorsetup.sh` or `<device>.mk`|
-|optional|EXTENDROM_DEBUG_PATH_SIZE_KERNEL|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the kernel log|`vendorsetup.sh` or `<device>.mk`|
-|optional|EXTENDROM_DEBUG_PATH_SIZE_SELINUX|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the selinux log|`vendorsetup.sh` or `<device>.mk`|
+|optional|EXTENDROM_DEBUG_PATH_SIZE_FULL|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the unfiltered log (will be doubled)|`vendorsetup.sh` or `<device>.mk`|
+|optional|EXTENDROM_DEBUG_PATH_SIZE_CRASH|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the crash log (will be doubled)|`vendorsetup.sh` or `<device>.mk`|
+|optional|EXTENDROM_DEBUG_PATH_SIZE_KERNEL|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the kernel log (will be doubled)|`vendorsetup.sh` or `<device>.mk`|
+|optional|EXTENDROM_DEBUG_PATH_SIZE_SELINUX|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the selinux log (will be doubled)|`vendorsetup.sh` or `<device>.mk`|
 
 _*Default path for `EXTENDROM_DEBUG_PATH`:_ **/data/vendor_de** <br/>_(keep in mind that the full path will be auto-expanded to:_ **/data/vendor_de/boot_debug/**_)_
 
@@ -33,46 +33,56 @@ Actually nothing else is needed - usually ;) ... but if you want/need to you can
 
 You will find the following logs in `EXTENDROM_DEBUG_PATH`:
 
-1. `EXTENDROM_DEBUG_PATH`/boot_debug/**full.txt** -> unfiltered logcat for ALL buffers
-1. `EXTENDROM_DEBUG_PATH`/boot_debug/**crash.txt** -> filtered logcat just with crash traces (if any)
-1. `EXTENDROM_DEBUG_PATH`/boot_debug/**kernel.txt** -> filtered logcat just with kernel messages*
-1. `EXTENDROM_DEBUG_PATH`/boot_debug/**selinux.txt** -> filtered logcat just with selinux denials
+1. `EXTENDROM_DEBUG_PATH`/boot_debug/**full.txt[.1]** -> unfiltered logcat for ALL buffers
+1. `EXTENDROM_DEBUG_PATH`/boot_debug/**crash.txt[.1]** -> filtered logcat just with crash traces (if any)
+1. `EXTENDROM_DEBUG_PATH`/boot_debug/**kernel.txt[.1]** -> filtered logcat just with kernel messages*
+1. `EXTENDROM_DEBUG_PATH`/boot_debug/**selinux.txt[.1]** -> filtered logcat just with selinux denials
 
 _(*)note: kernel logs will appear on userdebug and/or eng builds only!_
 
+#### boot debug log rotation
 
+so whatever we choose as `EXTENDROM_DEBUG_PATH` we want to ensure it does not fill up the whole partition, right?!
+Especially when `EXTENDROM_DEBUG_PATH` is set to another partition then the default. 
 
+That's why all logs have a default size - which gets doubled due to log rotation. The logcat command does not allow to set a rotation of 0 so we might end up with 2 files for each of the supported logs. After the given default size the process will rotate the log and add a suffix of `.1` to each log which exceeds its limit.
 
+You can easily adjust the max size for each log by setting the related flag(s) (see table above).
 
-# Deprecated stuff
+### Supported locations for EXTENDROM_DEBUG_PATH
 
+Due to the nature of selinux it is not possible to just choose a random path. Of course it would be also great to just have 1 path which fits for all devices.. well this is not the case so extendrom comes with 3 possible options to set `EXTENDROM_DEBUG_PATH`:
 
+1. `/data/vendor_de` (default!)
+1. `/cache`
+1. `/mnt/vendor/persist` or `/persist`
 
+So _WHEN_ do you might want to change the default path?
 
+Tbh there is only 1 reason: **encryption**. If your device is encrypted and you want to debug the boot process it will not be possible to access the boot logs later - if your recovery is not able to decrypt the `/data` partition (regardless of FBE or FDE btw).
 
+_*FBE = "File Based Encryption". FDE = "Full Disk Encryption"._
 
+So why are `/cache` AND `/persist` both available here?
 
+There are multiple reasons for that:
 
+- some devices have a small `/cache` partition
+- newer Android versions do not have a separate `/cache` partition anymore (actually `/cache` will symlink to `/data` here - which gets encrypted)
+- `/mnt/vendor/persist` or `/persist` are usually quite small but your only chance to get logs when you cannot decrypt `/data`
+- during e.g. the (force) encryption process `/cache` gets **cleared** so you will loose the most important and related logs
 
+So what you choose here depends on 3 simple questions:
 
+1. do you want to debug encryption?
+    - if "yes": use `/mnt/vendor/persist` or `/persist`
+    - if "no": keep the default, do **not** set `EXTENDROM_DEBUG_PATH`
+1. do you have a separate /cache partition? -> use `/cache`
+1. is /cache very small (like 10 MB free) -> use `/mnt/vendor/persist` or `/persist`
 
+Besides the above if you have to choose one of `/cache`, `/mnt/vendor/persist` or `/persist` then you MIGHT want to adjust the logfile size(s) -> see the related flags in the table above.
 
-
-The reasons why `/cache/debug` is **not** the default (anymore) are:
-  - some devices have a very small cache partition which either causes unexpected crashes or simply don't get relevant logs
-  - during e.g. the (force) encryption process the cache get even **cleared** so it is not very useful at all (while sometimes better then nothing ofc)
-
-_*FBE = "File Based Encryption". FDE = "Full Disk Encryption". If your device uses the (now deprecated) FDE method the `EXTENDROM_DEBUG_PATH` should go to e.g. `/cache/debug` as due to the nature of FDE there is no exclusion of paths possible. Read **Note3** above though._
-
-### Changing `EXTENDROM_DEBUG_PATH`
-
-If you are **NOT** using encryption (_FBE*_) and you don't enforce selinux you can basically choose any path you wish for `EXTENDROM_DEBUG_PATH`.
-When you are trying to debug (_FBE*_) encrypted devices though you might have to choose a proper path so you can access
-it later when boot fails.
-
-`EXTENDROM_BOOT_DEBUG` comes with all required sepolicies so supports `selinux=enforcing` builds. Speaking of that if you change `EXTENDROM_DEBUG_PATH` to anything other then the default (see above) you likely have to fight with selinux. So change this variable only if you run selinux in permissive mode or if you know how to write own selinux policies.
-
-The following is just for those wanting to change `EXTENDROM_DEBUG_PATH` and having **FBE enabled**.
+# Infos for (extendrom) developers only
 
 Depending on which Android version you build on there are several options to set `EXTENDROM_DEBUG_PATH` on _FBE encrypted_ devices:
 
