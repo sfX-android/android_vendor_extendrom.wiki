@@ -1,6 +1,8 @@
 ## EXTENDROM_PREROOT_BOOT
 
-**Current state:** `testing` (branch `testing_magisk-ng`)
+**Current state:** `testing` (branch `testing_magisk-ng`)<br/>
+**Supported Android versions:** A9, A10, A11, A12, A13
+
 
 ### WARNING
 
