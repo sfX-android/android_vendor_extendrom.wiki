@@ -1,6 +1,7 @@
 ## EXTENDROM_BOOT_DEBUG
 
-**Current state:** `beta` (only available in `testing` branch)
+**Current state:** `beta` (only available in `testing` branch)<br/>
+**Supported Android versions:** A9, A10, A11, A12, A13
 
 ||flag|values|meaning|where to configure|
 |--|--|--|--|--|
