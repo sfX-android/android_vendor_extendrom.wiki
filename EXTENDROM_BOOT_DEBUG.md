@@ -1,6 +1,6 @@
 ## EXTENDROM_BOOT_DEBUG
 
-**Current state:** `beta` (only available in `testing` branch)<br/>
+**Current state:** `beta` (only available in `testing_magisk-ng` branch)<br/>
 **Supported[1] Android versions:** A9, A10, A11, A12, A13
 
 _[1] might work on lower and/or higher Android versions, too but that is untested_
