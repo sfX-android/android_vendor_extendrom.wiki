@@ -1,11 +1,7 @@
 
 The `vendorsetup.sh` variables:
 
-* [extendrom flags](extendrom_flags)
-
-everything about the special variable `EXTENDROM_PACKAGES` (vendorsetup.sh`):
-
-* [EXTENDROM_PACKAGES](EXTENDROM_PACKAGES)
+* [extendrom flags](Extendrom-flags)
 
 The repo/packages.txt format
 
