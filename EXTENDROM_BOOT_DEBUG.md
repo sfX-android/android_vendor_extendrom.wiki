@@ -1,11 +1,14 @@
 ## EXTENDROM_BOOT_DEBUG
 
+### State
+
 |State|Branch|Supported Android version(s)|Tested on|
 |--|--|--|--|
 |`beta`|`testing_magisk-ng`|`A9, A10*, A11*, A12*, A13`| `A9, A13`|
 
 _(*) A10-12 are untested but should work_
 
+### Flags
 
 ||flag|values|meaning|where to configure|
 |--|--|--|--|--|
