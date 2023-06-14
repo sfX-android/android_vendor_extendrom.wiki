@@ -14,7 +14,13 @@ all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`) when using `vendors
 
 ## ENABLE_EXTENDROM
 
-**Current state:** `stable`
+### State
+
+|State|Branch|Supported Android version(s)|Tested on|
+|--|--|--|--|
+|`STABLE`|`main`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|
+
+### Flags
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
@@ -24,7 +30,13 @@ This actually enables extendrom. Even when included in your device.mk this flag 
 
 ## EXTENDROM_PACKAGES
 
-**Current state:** `stable`
+### State
+
+|State|Branch|Supported Android version(s)|Tested on|
+|--|--|--|--|
+|`STABLE`|`main`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|
+
+### Flags
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
@@ -35,12 +47,23 @@ One of the most used flags (imho), here you set which app packages you want to a
 
 ## EXTENDROM_PREROOT_BOOT
 
-**Current state:** `stable` (branch `main` and any `magisk_xx`) -> see [here](EXTENDROM_PREROOT_BOOT) <br/>
-**Current state:** `testing` (branch `testing_magisk-ng`) -> see [here](EXTENDROM_PREROOT_BOOT-NG)
+### State
+
+|State|Branch|Supported Android version(s)|Tested on|Howto Guide|
+|--|--|--|--|--|
+|`STABLE`|`main` and any `magisk_xx`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|see [here](EXTENDROM_PREROOT_BOOT)|
+|`TESTING`|`testing_magisk-ng`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|see [here](EXTENDROM_PREROOT_BOOT-NG)|
 
 ## EXTENDROM_BOOT_DEBUG
 
-**Current state:** `beta` (only available in `testing` branch) -> see [here](EXTENDROM_BOOT_DEBUG) <br/>
+### State
+
+|State|Branch|Supported Android version(s)|Tested on|Howto Guide|
+|--|--|--|--|--|
+|`BETA`|`testing_magisk-ng`|`A9, A10*, A11*, A12*, A13`| `A9, A13`|see [here](EXTENDROM_BOOT_DEBUG)|
+
+_(*) A10-12 are untested but should work_
+
 
 ----
 
