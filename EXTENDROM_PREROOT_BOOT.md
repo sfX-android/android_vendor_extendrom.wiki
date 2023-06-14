@@ -1,6 +1,13 @@
-## EXTENDROM_PREROOT_BOOT
+# EXTENDROM_PREROOT_BOOT
 
-**Current state:** `stable` (branch `main` and any `magisk_xx`)
+### State
+
+|State|Branch|Supported Android version(s)|Tested on|Howto Guide|
+|--|--|--|--|--|
+|`STABLE`|`main` and any `magisk_xx`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|see [here](EXTENDROM_PREROOT_BOOT)|
+|`TESTING`|`testing_magisk-ng`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|see [here](EXTENDROM_PREROOT_BOOT-NG)|
+
+### Flags
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
