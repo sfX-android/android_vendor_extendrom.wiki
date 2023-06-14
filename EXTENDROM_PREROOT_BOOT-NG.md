@@ -1,7 +1,11 @@
-## EXTENDROM_PREROOT_BOOT
+# EXTENDROM_PREROOT_BOOT
 
-**Current state:** `testing` (branch `testing_magisk-ng`)<br/>
-**Supported[1] Android versions:** A9, A10, A11, A12, A13
+### State
+
+|State|Branch|Supported Android version(s)|Tested on|Howto Guide|
+|--|--|--|--|--|
+|`STABLE`|`main` and any `magisk_xx`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|see [here](EXTENDROM_PREROOT_BOOT)|
+|`TESTING`|`testing_magisk-ng`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|see [here](EXTENDROM_PREROOT_BOOT-NG)|
 
 _[1] might work on lower and/or higher Android versions, too but that is untested_
 
@@ -20,7 +24,7 @@ This branch also contains some important fixes which might causes issues in the 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
 |EXTENDROM_PREROOT_BOOT|can be unset or `true`|must be `true` to activate patching a boot.img with MAGISK|`vendorsetup.sh`|
-|EXTENDROM_PACKAGES|one of (mutually exclusive):<br/>`Magisk, SignMagisk, Magisk_vXX.xx or SignMagisk_vXX.xx`| specify the Magisk type and version|`vendorsetup.sh`|
+|EXTENDROM_PACKAGES|one of (mutually exclusive):<br/>`Magisk`,<br/>`SignMagisk`, <br/>`Magisk_vXX.xx`, <br/>`SignMagisk_vXX.xx`| specify the Magisk type and version|`vendorsetup.sh`|
 
 _**Pre-rooting with MAGISK seemingless within the AOSP build process while keeping AVB / DM-VERITY intact !**_
 
