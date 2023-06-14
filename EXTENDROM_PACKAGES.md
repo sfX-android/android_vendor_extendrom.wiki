@@ -1,3 +1,19 @@
+# EXTENDROM_PACKAGES
+
+### State
+
+|State|Branch|Supported Android version(s)|Tested on|
+|--|--|--|--|
+|`STABLE`|`main`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|
+
+### Flags
+
+|flag|values|meaning|where to configure|
+|--|--|--|--|
+|EXTENDROM_PACKAGES|list of packages to install/handle|here you control what should be integrated in your ROM and what not.|`vendorsetup.sh`|
+
+One of the most used flags (imho), here you set which app packages you want to add or remove.
+
 All options for the `EXTENDROM_PACKAGES` flag usually placed in `device/<vendor>/<model>/vendorsetup.sh`
 
 |EXTENDROM_PACKAGES|description|more|
