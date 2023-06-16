@@ -1,6 +1,6 @@
-## EXTENDROM_BOOT_DEBUG
+# EXTENDROM_BOOT_DEBUG
 
-### State
+## State
 
 |State|Branch|Supported Android version(s)|Tested on|
 |--|--|--|--|
@@ -8,7 +8,7 @@
 
 _(*) A10-12 are untested but should work_
 
-### Flags
+## Flags
 
 ||flag|values|meaning|where to configure|
 |--|--|--|--|--|
@@ -27,12 +27,12 @@ Keep in mind that on non-`eng` builds (and sometimes even on insecure adb / -eng
 
 The most awesome thing is: it fully supports encrypted devices and `selinux=enforcing` out of the box without any changes.
 
-### Setup
+## Setup
 
 Just set `export EXTENDROM_BOOT_DEBUG=true` and you are good to go. <br/>
 Actually nothing else is needed - usually ;) ... but if you want/need to you can adjust the defaults.
 
-### Accessing the boot debug logs
+## Accessing the boot debug logs
 
 `EXTENDROM_DEBUG_PATH` cannot be accessed by a regular user so you need either root or a (custom) recovery allowing to pull the logs.
 
@@ -45,7 +45,7 @@ You will find the following logs in `EXTENDROM_DEBUG_PATH`:
 
 _(*)note: kernel logs will appear on userdebug and/or eng builds only!_
 
-#### boot debug log rotation
+### boot debug log rotation
 
 so whatever we choose as `EXTENDROM_DEBUG_PATH` we want to ensure it does not fill up the whole partition, right?!
 Especially when `EXTENDROM_DEBUG_PATH` is set to another partition then the default. 
@@ -54,40 +54,54 @@ That's why all logs have a default size - which gets doubled due to log rotation
 
 You can easily adjust the max size for each log by setting the related flag(s) (see table above).
 
-### Supported locations for EXTENDROM_DEBUG_PATH
+## Supported locations for EXTENDROM_DEBUG_PATH
 
 Due to the nature of selinux it is not possible to just choose a random path. Of course it would be also great to just have 1 path which fits for all devices.. well this is not the case so extendrom comes with 3 possible options to set `EXTENDROM_DEBUG_PATH`:
 
 1. `/data/vendor_de` (default!)
-1. `/cache`
 1. `/mnt/vendor/persist` or `/persist`
+1. `/metadata`
 
 So _WHEN_ do you might want to change the default path?
 
-Tbh there is only 1 reason: **encryption**. If your device is encrypted and you want to debug the boot process it will not be possible to access the boot logs later - if your recovery is not able to decrypt the `/data` partition (regardless of FBE or FDE btw).
+Tbh there is only 1 reason: **encryption**. If your device is encrypted and you want to debug the boot process it will not be possible to access the boot logs later - if your recovery is not able to decrypt the `/data` partition (regardless of FBE* or FDE* btw).
 
 _*FBE = "File Based Encryption". FDE = "Full Disk Encryption"._
 
-So why are `/cache` AND `/persist` both available here?
+### why are multiple locations possible for EXTENDROM_DEBUG_PATH?
 
-There are multiple reasons for that:
+The reason behind that is that `/metadata`, `/mnt/vendor/persist` or `/persist` are usually quite small but your only chance to get logs when you cannot decrypt `/data` or want to debug the encryption on boot.
 
-- some devices have a small `/cache` partition
-- newer Android versions do not have a separate `/cache` partition anymore (actually `/cache` will symlink to `/data` here - which gets encrypted)
-- `/mnt/vendor/persist` or `/persist` are usually quite small but your only chance to get logs when you cannot decrypt `/data`
-- during e.g. the (force) encryption process `/cache` gets **cleared** so you will loose the most important and related logs
+### why is `/cache` not supported anymore?
 
-#### Do I need to change `EXTENDROM_DEBUG_PATH` or not?
+actually it is - as long as you build with `selinux=permissive`. Here are the full reasons behind you might want to avoid it nevertheless:
 
-So what you choose here depends on 3 simple questions:
+1. creating files in `/cache` will fire a neverallow as this is part of the system core files - which means `/cache` still works as long as you do not build with `selinux=enforcing` 
+1. some devices have a very small `/cache` partition
+1. newer Android versions do not have a separate `/cache` partition anymore (actually `/cache` will symlink to `/data` here - which gets encrypted)
+1. during e.g. the (force) encryption process `/cache` gets **cleared** so you will loose the most important and related logs
 
-1. do you want to debug encryption?
-    - if "yes": use `/mnt/vendor/persist` or `/persist`
-    - if "no": keep the default, do **not** set `EXTENDROM_DEBUG_PATH`
-1. do you have a separate /cache partition? -> use `/cache`
-1. is /cache very small (like 10 MB free) -> use `/mnt/vendor/persist` or `/persist`
 
-Besides the above if you have to choose one of `/cache`, `/mnt/vendor/persist` or `/persist` then you MIGHT want to adjust the logfile size(s) -> see the related flags in the table above.
+### Do I need to change `EXTENDROM_DEBUG_PATH` or not?
+
+So what you choose here depends..
+
+#### ... when using `selinux=enforcing`:
+
+1. are you able to access the `EXTENDROM_DEBUG_PATH` (e.g in recovery or in Android with root)?
+    - if "no": use one of `/mnt/vendor/persist`, `/persist` or `/metadata`
+    - if "yes": keep the default, i.e. do **not** set `EXTENDROM_DEBUG_PATH` at all
+
+#### ... when using `selinux=permissive`:
+
+1. are you able to access the `EXTENDROM_DEBUG_PATH` (e.g in recovery or in Android with root)?
+    - if "yes": keep the default, i.e. do **not** set `EXTENDROM_DEBUG_PATH` at all
+    - if "no": go on:
+1. do you have a separate /cache partition? 
+    - if "yes": use `/cache`
+    - if "no": use one of `/mnt/vendor/persist`, `/persist` or `/metadata`
+
+Besides the above if you have to choose one of use one of `/mnt/vendor/persist`, `/persist` or `/metadata` then you MIGHT want to adjust the logfile size(s) -> see the related flags in the table above.
 
 # Infos for (extendrom) developers only
 
