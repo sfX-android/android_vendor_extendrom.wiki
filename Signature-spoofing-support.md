@@ -17,8 +17,10 @@ What distinguishes extendrom signature spoofing from other implementations?
 
 1. it integrates seamlessly into the extendrom universe, so you can define individually per build process if you want to add it or not.
 2. the regular signature spoofing patches (see "Credits") have been minimized and optimized. This allows a much simplified adaptation to ROMs which are not based on Lineage.
-3. even if signature spoofing is enabled by the developer during the build process, signature spoofing is globally disabled by default, i.e. the user decides if it should be activated or not actually (on/off in developer options).
-4. any app may request signature spoofing, but it is only actually allowed if a) it is globally enabled and b) the user explicitly confirms it
+3. even if signature spoofing is enabled by the developer during the build process, signature spoofing is globally disabled by default, i.e. the **user** decides if it should be activated or not actually (on/off in developer options).
+4. any app may request signature spoofing, but it is only actually allowed if 
+    - a) it is globally enabled 
+    - **and** b) the user explicitly confirms it
 5. the signature spoofing permission can be manually set or revoked per app at any time
 6. if the option is globally disabled again in the developer options, granted permissions remain, but have no effect anymore
 
