@@ -35,8 +35,6 @@ You can control how APKs get signed / or not. If you want to sign APKs you shoul
 
 Details about how APK signing works can be found also [here](https://github.com/sfX-android/android_vendor_extendrom/issues/23#issuecomment-1345507291).
 
-Note: a [special override flag](https://github.com/sfX-android/android_vendor_extendrom/wiki/extendrom_flags#extendrom_sign_all_apks) is also available regardless of what is set here. 
-
 The following keywords can be used for signing:
 
 |value|meaning|
