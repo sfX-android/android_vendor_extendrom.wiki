@@ -24,3 +24,25 @@ What distinguishes extendrom signature spoofing from other implementations?
 5. the signature spoofing permission can be manually set or revoked per app at any time
 6. if the option is globally disabled again in the developer options, granted permissions remain, but have no effect anymore
 
+## Implementation / How to add
+
+Please find the technical details [here](https://github.com/sfX-android/android_vendor_extendrom/wiki/EXTENDROM_SIGNATURE_SPOOFING)
+
+## How it looks like
+
+Enable / Disable signature spoofing support "on-the-fly":
+
+![developer options](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/01-devoption-onoff.png)
+
+Review assigned signature spoofing permissions -> open "Permission Manager" -> find "Spoof package signature" 
+
+![privacy-manager](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/02-privacy-manager.png) -> ![Signature Spoofing](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/03-privacy-manager-sigspoof.png) -> ![current perms](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/04-privacy-manager-allapps-before.png)
+
+When an app requests signature spoofing permission:
+
+![request](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/05-microg-request-permission.png)
+
+Example microG after pressing Allow:
+
+
+
