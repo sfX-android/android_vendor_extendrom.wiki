@@ -4,20 +4,13 @@
 
 |State|Branch|Supported Android version(s)|Tested on|Howto Guide|
 |--|--|--|--|--|
-|`STABLE`|`main` and any `magisk_xx`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|see [here](EXTENDROM_PREROOT_BOOT)|
-|`TESTING`|`testing_magisk-ng`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|see [here](EXTENDROM_PREROOT_BOOT-NG)|
+|`STABLE`|`main`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|see [here](EXTENDROM_PREROOT_BOOT-NG)|
 
 _[1] might work on lower and/or higher Android versions, too but that is untested_
 
 ### WARNING
 
-This is currently **WIP** and so the following might not work or is not current and ofc all without any guarantees ;)
-
-The idea was to provide a more straight forward way of pre-rooting without tampering around with stuff like a custom bootimage makefile.
-
-This might or might not replace `EXTENDROM_PREROOT_BOOT` in its whole while there is no decision taken yet "how".
-
-This branch also contains some important fixes which might causes issues in the past where pre-rooting wasn't working properly.
+If you have used this method before commit d9ab7a94 you need to remove any custom bootimg makefile you have added by the [legacy guide](EXTENDROM_PREROOT_BOOT)
 
 ### Flags
 
