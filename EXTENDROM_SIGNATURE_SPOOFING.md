@@ -33,7 +33,7 @@ Examples:
 
 extendrom will detect the ROM and Android version and based on that activates a specific patch dir (which can be overwritten by `EXTENDROM_SIGSPOOF_FORCE_PDIR`).
 
-extendrom will then apply patches to add a special signature spoofing support which is explained in more detail here.
+extendrom will then apply patches to add a special signature spoofing support which is explained in more detail [here](Signature-spoofing-support).
 
 Besides that extendrom comes with specific [overlays](https://github.com/sfX-android/android_vendor_extendrom/tree/main/overlay-sigspoof) to ease up maintenance and porting to other ROMs which are not LineageOS based.
 
