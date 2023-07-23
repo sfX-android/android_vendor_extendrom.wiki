@@ -4,7 +4,7 @@
 
 |State|Branch|Supported Android version(s)|Tested on|
 |--|--|--|--|
-|`BETA`|`testing_magisk-ng`|`A9, A10*, A11*, A12*, A13`| `A9, A13`|
+|`STABLE`|`main`|`A9, A10*, A11*, A12*, A13`| `A9, A13`|
 
 _(*) A10-12 are untested but should work_
 
