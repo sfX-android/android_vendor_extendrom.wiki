@@ -38,6 +38,11 @@ This comes with a disadvantage: if you **need** a custom bootimg makefile `BOARD
 When choosing just `Magisk|SignMagisk` in `EXTENDROM_PACKAGES` you will always get the latest ([supported](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt)) Magisk release.
 If you want a specific version set it accordingly to any of the [supported](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt) versions in `EXTENDROM_PACKAGES`.
 
+So when to use "**Magisk**" and when "**Sign**Magisk" ?<br/>
+The short answer is: usually you want "**Magisk**" (i.e. without the "Sign" keyword).
+
+**Sign**Magisk will sign the Magisk package with your own signature and this prevents upgrading even the Magisk app later (as the signatures are different). If you have a device where you are able to re-lock the bootloader this becomes useful though as it adds a (simple) barrier to "prevent" from upgrading Magisk. Upgrading just the Magisk app itself will not break the system but flashing Magisk into the boot image will (verity will reject booting as the checksums are not matching anymore). So this actually does not prevent anything if the user reboots to recovery and flashes Magisk there but at least it was useful for me so I remember not doing nasty things on a locked device.
+
 Examples:
 - `EXTENDROM_PACKAGES="Magisk"`
 - `EXTENDROM_PACKAGES="Magisk_v25.2"`
