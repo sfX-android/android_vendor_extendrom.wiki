@@ -1,6 +1,6 @@
 ## About
 
-The regular support (e.g. in divestOS, lineage4microg, or eOS, etc.) implements the signature spoofing support either as `restricted` or `non-restricted`.
+The regular support (e.g. in divestOS, lineage4microg, or eOS, etc.) implements the signature spoofing support either as `restricted` or `non-restricted / full`.
 
 `restricted` means signature spoofing is enabled solely for system applications (e.g. in eOS). Simplified for everything that exists read-only in /system (or other system partitions) and requests this. 
 Some developers go a step further and allow only very specific signatures (e.g. in divestOS), so that only very specific applications get this permission.
