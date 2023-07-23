@@ -21,8 +21,6 @@ If you have used this method before commit d9ab7a94 you need to remove any custo
 
 _**Pre-rooting with MAGISK seemingless within the AOSP build process while keeping AVB / DM-VERITY intact !**_
 
-Important: This has been tested on the A/B device OnePlus 7T pro (hotdog) only!
-
 #### Technical background (how does it work)
  
 1. when executing `vendor/extendrom/er.sh` the [specified](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt) Magisk version will be downloaded, extracted and all necessary components moved to a temporary patch dir (out/.magisk)
