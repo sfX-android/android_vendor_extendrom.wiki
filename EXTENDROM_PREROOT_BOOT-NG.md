@@ -10,7 +10,7 @@ _[1] might work on lower and/or higher Android versions, too but that is unteste
 
 ### WARNING
 
-If you have used this method before commit [d9ab7a9](https://github.com/sfX-android/android_vendor_extendrom/commit/d9ab7a947584ef230f339e55725115d550fb5824) you need to remove any custom bootimg makefile you have added by the [legacy guide](EXTENDROM_PREROOT_BOOT)
+If you have used this method before commit [d9ab7a9](https://github.com/sfX-android/android_vendor_extendrom/commit/d9ab7a947584ef230f339e55725115d550fb5824) you need to remove any custom bootimg makefile you have added by the [legacy guide](EXTENDROM_PREROOT_BOOT)!
 
 ### Flags
 
