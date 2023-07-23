@@ -36,13 +36,28 @@ Enable / Disable signature spoofing support "on-the-fly":
 
 Review assigned signature spoofing permissions -> open "Permission Manager" -> find "Spoof package signature" 
 
-![privacy-manager](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/02-privacy-manager.png) -> ![Signature Spoofing](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/03-privacy-manager-sigspoof.png) -> ![current perms](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/04-privacy-manager-allapps-before.png)
+![privacy-manager](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/02-privacy-manager.png) 
+
+![Signature Spoofing](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/03-privacy-manager-sigspoof.png) 
+
+![current perms](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/04-privacy-manager-allapps-before.png)
 
 When an app requests signature spoofing permission:
 
 ![request](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/05-microg-request-permission.png)
 
-Example microG after pressing Allow:
+Example microG after permission has been granted:
 
+![microg](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/06-microg-after-allow.png)
 
+Example for manual granting signature spoofing permission:
 
+![playstore](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/07-app-permission-manual-enablement.png)
+
+Example of Privacy manager (see above) after granting some:
+
+![privmgr-granted](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/08-privacy-manager-allapps-after.png)
+
+Example of microG when disabling Signature spoofing support in developer options again:
+
+![microg](https://github.com/sfX-android/android_vendor_extendrom/blob/main/wiki/sigspoof/09-microg-when-devoption-disabled-again.png)
