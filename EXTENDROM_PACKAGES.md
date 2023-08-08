@@ -11,6 +11,10 @@
 |flag|values|meaning|where to configure|
 |--|--|--|--|
 |EXTENDROM_PACKAGES|list of packages to install/handle|here you control what should be integrated in your ROM and what not.|`vendorsetup.sh`|
+|EXTENDROM_PACKAGES_SKIP_DL|`true` or `empty`| allows to skip already downloaded APKs specified by `EXTENDROM_PACKAGES`.<br/>extendrom will check if the APK is there regardless of that this flag and skip ONLY if the APK is missing or when it was not downloaded correctly before.|`vendorsetup.sh`|
+
+
+
 
 One of the most used flags (imho), here you set which app packages you want to add or remove.
 
