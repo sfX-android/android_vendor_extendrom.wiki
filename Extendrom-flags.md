@@ -8,5 +8,6 @@ all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`).<br/>This can be do
 |`EXTENDROM_PACKAGES`|`STABLE`|`main`|define packages/apps to include/exclude|see [here](EXTENDROM_PACKAGES)|
 |`EXTENDROM_PREROOT_BOOT`|`STABLE`|`main`|Pre-root with Magisk (recommended method)|see [here](EXTENDROM_PREROOT_BOOT-NG)|
 |`EXTENDROM_PREROOT_BOOT`|`deprecated`|any `magisk_xx`|Pre-root with Magisk (LEGACY method)|see [here](EXTENDROM_PREROOT_BOOT)|
-|`EXTENDROM_BOOT_DEBUG`|`BETA`|`testing_magisk-ng`|Enable a boot debugger|see [here](EXTENDROM_BOOT_DEBUG)|
-|`EXTENDROM_SIGNATURE_SPOOFING`|`BETA`|`sp5`|Add signature spoofing support|see [here](EXTENDROM_SIGNATURE_SPOOFING)|
+|`EXTENDROM_BOOT_DEBUG`|`STABLE`|`main`|Enable a boot debugger|see [here](EXTENDROM_BOOT_DEBUG)|
+|`EXTENDROM_SIGNATURE_SPOOFING`|`STABLE`|`main`|Add signature spoofing support|see [here](EXTENDROM_SIGNATURE_SPOOFING)|
+|`EXTENDROM_SIGNING_PATCHES`|`STABLE`|`main`|Increase signing key sizes|see [here](EXTENDROM_SIGNING_PATCHES)|
