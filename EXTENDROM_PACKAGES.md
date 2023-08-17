@@ -45,7 +45,7 @@ a current list of all available options can be found always [here](https://githu
 
 ## removing packages
 
-even removing system / OS package is possible, e.g. if you do not like the `Apps` package within /e/ OS you can specify `EXTENDROM_PACKAGES="noEOSappstore"` in your `device/<vendor>/<model>/vendorsetup.sh` and it will be removed.
+even removing system packages is possible, e.g. if you do not like the `Apps` package within /e/ OS you can specify `EXTENDROM_PACKAGES="noEOSappstore"` in your `device/<vendor>/<model>/vendorsetup.sh` and it will be removed.
 
 if you want to remove something else which is currently not supported: open `vendor/extendrom/extra/Android.mk` and 
 
