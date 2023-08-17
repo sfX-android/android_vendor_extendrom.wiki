@@ -13,7 +13,7 @@ _[1] will very likely work on lower and/or higher Android versions, too_
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
-|EXTENDROM_FDROID_REPOS|can be set to any valid repo file name|will add additional F-Droid repositories|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
+|`EXTENDROM_FDROID_REPOS`|can be set to any valid repo file name|will add additional F-Droid repositories|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
 
 
 #### Required flags
