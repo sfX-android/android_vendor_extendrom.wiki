@@ -1,5 +1,3 @@
-# F-Droid notes
-
 a note about the *F-Droid privileged extension* which allows to use F-Droid without enabling allowing "unknown sources":
 
 you can use: `EXTENDROM_PACKAGES="F-DroidPrivilegedExtension_pb"` which will use the prebuilt apk from F-Droid or you can use the recommended way and build it instead:
