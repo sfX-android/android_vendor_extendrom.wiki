@@ -25,7 +25,7 @@ All options for the `EXTENDROM_PACKAGES` flag usually placed in `device/<vendor>
 |`noEOSappstore`|removes the /e/ OS app store. background [here - FAQ 0](https://forum.xda-developers.com/showpost.php?p=83196387&postcount=2)|
 |`F-Droid`|F-Droid is an installable catalogue of FOSS (Free and Open Source Software) applications|[Homepage](https://f-droid.org/)
 |`F-DroidPrivilegedExtension`|read the [notes](F‐Droid-notes) before enabling this!|
-|`additional_repos.xml`|a lot of [pre-configured F-Droid repos](https://github.com/sfX-android/android_vendor_extendrom/blob/main/extra/additional_repos.xml) - MUST be enabled in F-Droid app first so you get what you want only|
+|`additional_repos.xml`|a lot of [pre-configured F-Droid repos](https://github.com/sfX-android/android_vendor_extendrom/blob/main/fdroid_repos/additional_repos.xml) - MUST be enabled in F-Droid app first so you get what you want only, also take a look at [EXTENDROM_FDROID_REPOS](EXTENDROM_FDROID_REPOS)|
 |`AuroraStore`|an alternative google play store client - get (almost) any google play app you want|[Homepage](http://auroraoss.com/)
 |`Phonesky`|the original Google Play store - but [patched](https://gitlab.com/Nanolx/microg-phonesky-iap-support) to allow in-app purchases on microG ROMs (e.g. /e/ OS)|
 |`MicrogGmsCore`|MicroG GmsCore is a free software reimplementation of Google's Play Services. Read the notes [here](MicroG-notes)|[Homepage](https://github.com/microg/GmsCore/wiki)
