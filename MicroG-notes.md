@@ -16,3 +16,10 @@ A full working example to get MicroG installed and the official microG F-droid r
 EXTENDROM_PACKAGES := MicrogGmsCore GsfProxy
 EXTENDROM_FDROID_REPOS := microg.xml
 ```
+
+or when using `vendorsetup.sh`:
+
+```
+export EXTENDROM_PACKAGES="MicrogGmsCore GsfProxy"
+export EXTENDROM_FDROID_REPOS="microg.xml"
+```
