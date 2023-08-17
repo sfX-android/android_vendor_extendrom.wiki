@@ -47,7 +47,7 @@ a current list of all available options can be found always [here](https://githu
 
 even removing system packages is possible, e.g. if you do not like the `Apps` package within /e/ OS you can specify `EXTENDROM_PACKAGES="noEOSappstore"` in your `device/<vendor>/<model>/vendorsetup.sh` and it will be removed.
 
-if you want to remove something else which is currently not supported: open `vendor/extendrom/extra/Android.mk` and 
+if you want to remove something else which is currently not supported (current list [here](https://github.com/sfX-android/android_vendor_extendrom/blob/main/repo/packages.txt)): open `vendor/extendrom/extra/Android.mk` and 
 
 * copy/paste (e.g.) the `noEOSappstore` block
 * change the `LOCAL_MODULE` name to whatever you like (e.g. `noWHATEVER`)
