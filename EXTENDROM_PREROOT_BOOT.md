@@ -14,7 +14,7 @@ This method is deprecated as of now and replaced by [this](EXTENDROM_PREROOT_BOO
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
-|EXTENDROM_PREROOT_BOOT|can be unset or `true`|must be `true` to activate patching a boot.img with MAGISK|`vendorsetup.sh`|
+|EXTENDROM_PREROOT_BOOT|can be unset or `true`|must be `true` to activate patching a boot.img with MAGISK|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
 
 _**Pre-rooting with MAGISK seemingless within the AOSP build process while keeping AVB / DM-VERITY intact !**_
 
