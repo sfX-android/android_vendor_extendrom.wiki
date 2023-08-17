@@ -1,8 +1,14 @@
 # EXTENDROM_PREROOT_BOOT
 
-## WARNING
+-----
+
+# WARNING
 
 This method is deprecated as of now and replaced by [this](EXTENDROM_PREROOT_BOOT-NG)
+
+
+-------------
+
 
 ### State
 
