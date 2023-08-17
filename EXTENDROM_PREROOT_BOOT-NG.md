@@ -16,8 +16,8 @@ If you have used this method before commit [d9ab7a9](https://github.com/sfX-andr
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
-|EXTENDROM_PREROOT_BOOT|can be unset or `true`|must be `true` to activate patching a boot.img with MAGISK|`vendorsetup.sh`|
-|EXTENDROM_PACKAGES|one of (mutually exclusive):<br/>`Magisk`,<br/>`SignMagisk`, <br/>`Magisk_vXX.xx`, <br/>`SignMagisk_vXX.xx`| specify the Magisk type and version|`vendorsetup.sh`|
+|EXTENDROM_PREROOT_BOOT|can be unset or `true`|must be `true` to activate patching a boot.img with MAGISK|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
+|EXTENDROM_PACKAGES|one of (mutually exclusive):<br/>`Magisk`,<br/>`SignMagisk`, <br/>`Magisk_vXX.xx`, <br/>`SignMagisk_vXX.xx`| specify the Magisk type and version|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
 
 _**Pre-rooting with MAGISK seemingless within the AOSP build process while keeping AVB / DM-VERITY intact !**_
 
