@@ -13,7 +13,7 @@ _[1] will very likely work on lower and/or higher Android versions, too_
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
-|EXTENDROM_SIGNING_PATCHES|can be unset or `true`|must be `true` to activate patching android sources|`vendorsetup.sh`|
+|EXTENDROM_SIGNING_PATCHES|can be unset or `true`|must be `true` to activate patching android sources|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
 
 
 #### Required flags (`device/<vendor>/<model>/vendorsetup.sh`)
