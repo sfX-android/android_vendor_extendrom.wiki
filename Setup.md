@@ -55,7 +55,7 @@ EXTENDROM_PACKAGES := "Magisk AuroraStore Lawnchair-latest"
 ~~~
 $PWD/vendor/extendrom/er.sh
 or
-$PWD/vendor/extendrom/get_packages.sh
+$PWD/vendor/extendrom/get_prebuilts.sh
 ~~~
 
 If it contains just that single line you can remove the complete file, of course.
