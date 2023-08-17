@@ -1,8 +1,11 @@
+## First steps, setup guide
 
-The `vendorsetup.sh` variables:
+* [Setup](Setup)
+
+## The EXTENDROM flags / variables
 
 * [extendrom flags](Extendrom-flags)
 
-The repo/packages.txt format
+## The `repo/packages.txt` format
 
 * [repo/packages.txt](packages.txt)
