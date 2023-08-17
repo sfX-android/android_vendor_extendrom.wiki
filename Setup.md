@@ -116,4 +116,4 @@ lunch lineage_j5y17lte-user
 mka otapackage (or mka eos when buildin /e/)
 ~~~
 
-(instead of lunch a: `brunch <device>` will do as well ofc.)
+(instead of lunch a: `brunch <device>` will do as well ofc)
