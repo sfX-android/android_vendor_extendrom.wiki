@@ -74,9 +74,11 @@ add the following section to your `device/<vendor>/<model>/vendorsetup.sh`:
 
 ~~~
 ########### extendrom section ###########
-$PWD/vendor/extendrom/er.sh
 export ENABLE_EXTENDROM=true
 export EXTENDROM_PACKAGES="noEOSappstore F-Droid F-DroidPrivilegedExtension additional_repos.xml AuroraStore"
+
+$PWD/vendor/extendrom/er.sh
+
 ~~~
 
 ### option 3: mix Makefile & `vendorsetup.sh`
