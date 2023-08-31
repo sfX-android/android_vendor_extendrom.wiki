@@ -50,18 +50,15 @@ EXTENDROM_PREROOT_BOOT := true
 EXTENDROM_PACKAGES := "Magisk AuroraStore Lawnchair-latest"
 ```
 
-**remove** any legacy entries within `device/<vendor>/<model>/vendorsetup.sh`:
+add the following section to your `device/<vendor>/<model>/vendorsetup.sh`:
 
 ~~~
+########### extendrom section ###########
 $PWD/vendor/extendrom/er.sh
-or
-$PWD/vendor/extendrom/get_prebuilts.sh
 ~~~
 
-If it contains just that single line you can remove the complete file, of course.
 
-
-### option 2: use `vendorsetup.sh`
+### option 2: just use `vendorsetup.sh`
 
 add the following in your `device/<vendor>/<model>/device.mk` (or any other existing device mk file):
 
