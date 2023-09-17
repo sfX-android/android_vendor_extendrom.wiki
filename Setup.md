@@ -47,7 +47,10 @@ Example:
 
 ```
 EXTENDROM_PREROOT_BOOT := true
-EXTENDROM_PACKAGES := "Magisk AuroraStore Lawnchair-latest"
+EXTENDROM_PACKAGES := \
+    Magisk \
+    AuroraStore \
+    Lawnchair-latest
 ```
 
 add the following section to your `device/<vendor>/<model>/vendorsetup.sh`:
@@ -103,16 +106,35 @@ More information and the current F-Droid fingerprint can be verified [here](http
 
 # building / changes in behavior
 
-whenever you change something in `device/<vendor>/<model>/vendorsetup.sh` you HAVE TO use: `source build/envsetup.sh && <lunch or brunch>` to apply these changes first. This is not needed when using an Android makefile though.
+## vendorsetup.sh
 
-best practice is to use the 2 commands before building always - regardless what method you use.
+whenever you change something in `device/<vendor>/<model>/vendorsetup.sh` you HAVE TO apply these changes first. 
 
 The regular build process should always be like:
 
 ~~~
 source build/envsetup.sh
 lunch lineage_j5y17lte-user
-mka otapackage (or mka eos when buildin /e/)
+mka otapackage
+# (or mka eos when buildin /e/)
 ~~~
 
-(instead of lunch a: `brunch <device>` will do as well ofc)
+Note: brunch or breakfast work as well ofc
+
+## Android makefile / mixed with vendorsetup.sh
+
+whenever you change something in `device/<vendor>/<model>/<device>.mk` you HAVE TO apply these changes first.
+
+The regular build process should always be like:
+
+~~~
+source build/envsetup.sh  # (initialize 
+the android build aliases)
+lunch lineage_j5y17lte-user # (initialize the makefiles including the extendrom changes)
+source build/envsetup.sh # (activate the extendrom settings)
+
+mka otapackage
+# (or mka eos when buildin /e/)
+~~~
+
+Note: brunch or breakfast work as well ofc
