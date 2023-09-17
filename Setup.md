@@ -119,7 +119,8 @@ mka otapackage
 # (or mka eos when buildin /e/)
 ~~~
 
-Note: brunch or breakfast work as well ofc
+Note: <br/>
+_`brunch` or `breakfast` will work as well ofc_
 
 ## Android makefile / mixed with vendorsetup.sh
 
@@ -137,4 +138,5 @@ mka otapackage
 # (or mka eos when buildin /e/)
 ~~~
 
-Note: brunch or breakfast work as well ofc
+Note: <br/>
+_`brunch` or `breakfast` will work as well ofc_
