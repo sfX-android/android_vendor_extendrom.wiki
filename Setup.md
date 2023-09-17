@@ -129,10 +129,10 @@ whenever you change something in `device/<vendor>/<model>/<device>.mk` you HAVE 
 The regular build process should always be like:
 
 ~~~
-source build/envsetup.sh  # (initialize 
+source build/envsetup.sh  # (initializes 
 the android build aliases)
-lunch lineage_j5y17lte-user # (initialize the makefiles including the extendrom changes)
-source build/envsetup.sh # (activate the extendrom settings)
+lunch lineage_j5y17lte-user # (initializes the makefiles including the extendrom changes)
+source build/envsetup.sh # (activates the extendrom settings)
 
 mka otapackage
 # (or mka eos when buildin /e/)
