@@ -31,7 +31,7 @@ set the above in 1 line like this:
 
 #### APK signing
 
-You can control how APKs get signed / or not. If you want to sign APKs you should know that if you do not set `PRODUCT_DEFAULT_DEV_CERTIFICATE` in your config all APKs which are not set to `PRESIGNED` will be signed by the android testkey. If you do not care about signing /security at all then no need to do anything. Otherwise ensure you set that flag and [create](https://source.android.com/docs/core/ota/sign_builds#manually-generating-keys) your own keys.
+You can control how APKs get signed / or not. If you want to sign APKs you should know that if you do not set `PRODUCT_DEFAULT_DEV_CERTIFICATE` in your config all APKs which are not set to `PRESIGNED` or `PRESIGNED-extractlibs` will be signed by the android testkey. If you do not care about signing /security at all then no need to do anything. Otherwise ensure you set that flag and [create](https://source.android.com/docs/core/ota/sign_builds#manually-generating-keys) your own keys.
 
 Details about how APK signing works can be found also [here](https://github.com/sfX-android/android_vendor_extendrom/issues/23#issuecomment-1345507291).
 
@@ -41,6 +41,7 @@ The following keywords can be used for signing:
 |--|--|
 |_`<leave-empty>`_|the apk will be signed with the [`DEFAULT_SYSTEM_DEV_CERTIFICATE`](https://github.com/sfX-android/android_vendor_extendrom/issues/23#issuecomment-1345507291)|
 |`PRESIGNED`|the apk is already signed and so won't get signed during build|
+|`PRESIGNED-extractlibs`|like `PRESIGNED` but additionally if libraries found within the apk they will be extracted and added, too. Some apps like Bromite/Chromium/Cromite will need this to work.|
 |`<path to certs>`|the apk should be signed with this specific key stored in this path. note: that path must be available in your android sources root directory and the key must be set without an extension (e.g. `user-keys/shared` for the full filename and path `<android-sources-dir>/user-keys/shared.x509.pem`)|
 |`testkey` or `platform` or `shared` or `media` or `networkstack`|special [AOSP keyword](https://source.android.com/docs/core/ota/sign_builds#certificates-keys). ensure you are using the one matching your needs and beware of `platform` as this gives system wide permissions|
 
