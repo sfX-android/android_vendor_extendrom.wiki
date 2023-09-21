@@ -15,14 +15,14 @@ Where to configure:
 - `device/<vendor>/<model>/vendorsetup.sh` (**recommended**)
 - or `device/<vendor>/<model>/<any>.mk` (check [build process](https://github.com/sfX-android/android_vendor_extendrom/wiki/Setup#android-makefile--mixed-with-vendorsetupsh)!)
 
-||flag|values|meaning|
+|required|flag|values|meaning|
 |--|--|--|--|
-|**required**|EXTENDROM_BOOT_DEBUG|can be unset or `true`|set to `true` if you want to activate the boot debugger|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
-|optional|EXTENDROM_DEBUG_PATH|set this only when you need to override the default*|the base path where logs get saved to<br/>**note:** this path will always get the suffix `boot_debug/` so just specify the main path|
-|optional|EXTENDROM_DEBUG_PATH_SIZE_FULL|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the unfiltered log (will be doubled)|
-|optional|EXTENDROM_DEBUG_PATH_SIZE_CRASH|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the crash log (will be doubled)|
-|optional|EXTENDROM_DEBUG_PATH_SIZE_KERNEL|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the kernel log (will be doubled)|
-|optional|EXTENDROM_DEBUG_PATH_SIZE_SELINUX|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the selinux log (will be doubled)|
+|**yes**|EXTENDROM_BOOT_DEBUG|can be unset or `true`|set to `true` if you want to activate the boot debugger|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
+|no|EXTENDROM_DEBUG_PATH|set this only when you need to override the default*|the base path where logs get saved to<br/>**note:** this path will always get the suffix `boot_debug/` so just specify the main path|
+|no|EXTENDROM_DEBUG_PATH_SIZE_FULL|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the unfiltered log (will be doubled)|
+|no|EXTENDROM_DEBUG_PATH_SIZE_CRASH|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the crash log (will be doubled)|
+|no|EXTENDROM_DEBUG_PATH_SIZE_KERNEL|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the kernel log (will be doubled)|
+|no|EXTENDROM_DEBUG_PATH_SIZE_SELINUX|set this only when you need to override the [default](https://github.com/sfX-android/android_vendor_extendrom/blob/main/er.sh#L33-L36)|size in kilobytes for the selinux log (will be doubled)|
 
 _*Default path for `EXTENDROM_DEBUG_PATH`:_ **/data/vendor_de** <br/>_(keep in mind that the full path will be auto-expanded to:_ **/data/vendor_de/boot_debug/**_)_
 
