@@ -25,7 +25,7 @@ set the above in 1 line like this:
 
 ### special keywords
 
-- `FDROIDREPO` (download-uri): will use the f-droid repo (or mirror) specified in `get_prebuilts.sh`
+- `FDROIDREPO` (download-uri): will use the f-droid repo (or mirror) specified in `er.sh`
 - `LATEST` (filename. replacing a version number of an APK): instead of a specific version fetch the latest version (works for FDROID only)
       e.g. `org.fdroid.fdroid_1012003.apk` becomes `org.fdroid.fdroid_LATEST.apk`
 
