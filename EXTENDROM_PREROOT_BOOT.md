@@ -10,7 +10,7 @@ Instead of using custom bootimg makefiles and such we now hook directly into the
 ### State
 
 |State|Branch|Supported Android version(s)|Tested on|
-|--|--|--|--|--|
+|--|--|--|--|
 |`STABLE`|`main`|`A9, A10, A11, A12, A13`| `A13`|
 
 _[1] might work on lower and/or higher Android versions, too but that is untested_
