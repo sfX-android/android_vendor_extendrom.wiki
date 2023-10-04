@@ -1,10 +1,12 @@
-# EXTENDROM_PREROOT_BOOT (NG)
+# READ THIS
+
+this is left here for historical reasons. see the NEW guide [here](EXTENDROM_PREROOT_BOOT)
 
 ### State
 
 |State|Branch|Supported Android version(s)|Tested on|Howto Guide|
 |--|--|--|--|--|
-|`STABLE`|`main`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|see [here](EXTENDROM_PREROOT_BOOT-NG)|
+|`DEPRECATED`|`main`|`A9, A10, A11, A12, A13`| `A9, A10, A11, A12, A13`|see the NEW guide [here](EXTENDROM_PREROOT_BOOT)|
 
 _[1] might work on lower and/or higher Android versions, too but that is untested_
 
