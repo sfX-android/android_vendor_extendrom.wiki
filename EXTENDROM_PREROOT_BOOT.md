@@ -11,7 +11,7 @@ Instead of using custom bootimg makefiles and such we now hook directly into the
 
 |State|Branch|Supported Android version(s)|Tested on|Howto Guide|
 |--|--|--|--|--|
-|`BETA`|`magisk_next`|`A9, A10, A11, A12, A13`| `A13`|see [here](EXTENDROM_PREROOT_BOOT-next)|
+|`STABLE`|`main`|`A9, A10, A11, A12, A13`| `A13`|see [here](EXTENDROM_PREROOT_BOOT)|
 
 _[1] might work on lower and/or higher Android versions, too but that is untested_
 
