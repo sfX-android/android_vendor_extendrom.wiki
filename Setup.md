@@ -75,7 +75,6 @@ add the following section to your `device/<vendor>/<model>/vendorsetup.sh`:
 ~~~
 ########### extendrom section ###########
 export ENABLE_EXTENDROM=true
-
 export <add-any-EXTENDROM-flag>=<EXTENDROM-flag-value>
 
 # e.g. : "export EXTENDROM_PACKAGES="noEOSappstore F-Droid F-DroidPrivilegedExtension additional_repos.xml AuroraStore"
