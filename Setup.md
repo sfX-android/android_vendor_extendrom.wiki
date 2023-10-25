@@ -5,7 +5,7 @@ The following packages are needed on your build system (where extendrom will run
 - git
 - curl
 - python v3
-- python v3 [requests module](https://docs.python-requests.org/en/latest/user/install/#install) (mainly: `sudo python3 -m pip install requests`)
+- python v3 [requests module](https://docs.python-requests.org/en/latest/user/install/#install) (e.g: `sudo python3 -m pip install requests`)
 
 # Setup
 
