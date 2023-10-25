@@ -38,7 +38,7 @@ ENABLE_EXTENDROM := true
 
 <add-any-EXTENDROM-flag> := <EXTENDROM-flag-value>
 
-$(call inherit-product-if-exists, vendor/extendrom/config/common.mk)
+$(call inherit-product, vendor/extendrom/config/common.mk)
 ~~~
 
 obviously change `<add-any-EXTENDROM-flag> := <EXTENDROM-flag-value>` with the extendrom feature(s) you want to add.
@@ -67,7 +67,7 @@ add the following in your `device/<vendor>/<model>/device.mk` (or any other exis
 
 ~~~
 # Enable extendrom
-$(call inherit-product-if-exists, vendor/extendrom/config/common.mk)
+$(call inherit-product, vendor/extendrom/config/common.mk)
 ~~~
 
 add the following section to your `device/<vendor>/<model>/vendorsetup.sh`:
