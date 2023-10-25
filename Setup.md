@@ -28,14 +28,14 @@ Now sync this repo with e.g: `repo sync -j4 vendor/extendrom` (this will happen 
 
 You have 3 options to do that, choose the one you like more ;)
 
-### option 1: use an Android makefile (legacy)
+### option 1: just use an Android makefile (legacy)
 
 add the following in your `device/<vendor>/<model>/device.mk` (or any other existing device mk file):
 
 ~~~
 # Enable extendrom
+# !never use quotes here!
 ENABLE_EXTENDROM := true
-
 <add-any-EXTENDROM-flag> := <EXTENDROM-flag-value>
 
 $(call inherit-product, vendor/extendrom/config/common.mk)
@@ -46,11 +46,12 @@ obviously change `<add-any-EXTENDROM-flag> := <EXTENDROM-flag-value>` with the e
 Example:
 
 ```
-EXTENDROM_PREROOT_BOOT := true
+# Enable extendrom
+# !never use quotes here!
+ENABLE_EXTENDROM := true
 EXTENDROM_PACKAGES := \
-    Magisk \
-    AuroraStore \
-    Lawnchair-latest
+    F-Droid \
+    AuroraStore
 ```
 
 add the following section to your `device/<vendor>/<model>/vendorsetup.sh`:
@@ -73,11 +74,14 @@ $(call inherit-product, vendor/extendrom/config/common.mk)
 add the following section to your `device/<vendor>/<model>/vendorsetup.sh`:
 
 ~~~
-########### extendrom section ###########
-export ENABLE_EXTENDROM=true
-export <add-any-EXTENDROM-flag>=<EXTENDROM-flag-value>
+################## extendrom section ##################
+# when using "EXTENDROM_PACKAGES" ensure you use quotes
 
-# e.g. : export EXTENDROM_PACKAGES="F-Droid AuroraStore"
+export ENABLE_EXTENDROM=true
+
+export <add-any-EXTENDROM-flag>=<EXTENDROM-flag-value>
+# e.g.:
+#export EXTENDROM_PACKAGES="F-Droid AuroraStore"
 
 $PWD/vendor/extendrom/er.sh
 
