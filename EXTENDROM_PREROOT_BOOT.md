@@ -2,10 +2,13 @@
 
 _**Pre-rooting with MAGISK seemingless within the AOSP build process while keeping AVB / DM-VERITY intact !**_
 
-
 Those who are using extendrom since a while might noticed that the process behind this flag has been heavily re-worked several times already. There are several reasons for that but I hope with this complete new approach we become future-proof. 
 
 Instead of using custom bootimg makefiles and such we now hook directly into the build process at a stage where all the variable things (avb or not, boot, init_boot, recovery in boot etc etc) are defined by Android and we just make use of it. That way it will be way easier to maintain whatever comes next (fingers crossed).
+
+### README
+
+Please read the [Magisk specific FAQ](https://github.com/sfX-android/android_vendor_extendrom/wiki/FAQ#extendrom_preroot_boot) 
 
 ### State
 
