@@ -9,3 +9,7 @@
 ## The `repo/packages.txt` format
 
 * [repo/packages.txt](packages.txt)
+
+## Frequently Asked Questions
+
+* [FAQ](FAQ)
