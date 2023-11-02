@@ -48,12 +48,13 @@ The short answer is: usually you want "**Magisk**" (i.e. without the "Sign" keyw
 
 **Sign**Magisk is **DEPRECATED** as they do not allow to include the Magisk app as a system app anymore and so will work on older Magisk versions only (pre v25 iirc). Using SignMagisk will sign the Magisk package with your own signature and this prevents upgrading even the Magisk app later (as the signatures are different). If you have a device where you are able to re-lock the bootloader this becomes useful though as it adds a (simple) barrier to "prevent" from upgrading Magisk. Upgrading just the Magisk app itself will not break the system but flashing Magisk into the boot image will (verity will reject booting as the checksums are not matching anymore). So this actually does not prevent anything if the user reboots to recovery and flashes Magisk there but at least it was useful for me so I remember not doing nasty things on a locked device.
 
-Examples (`device/<vendor>/<model>/vendorsetup.sh`):
+#### Examples (`device/<vendor>/<model>/vendorsetup.sh`)
+
 - `EXTENDROM_PACKAGES="Magisk"` OR
 - `EXTENDROM_PACKAGES="Magisk_v25.2"` OR
 - `EXTENDROM_PACKAGES="SignMagisk_v23.0"`
 
-Examples (`device/<vendor>/<model>/<any>.mk`):
+#### Examples (`device/<vendor>/<model>/<any>.mk`) - (the makefile approach is a DEPRECATED way of using ER..)
 - `EXTENDROM_PACKAGES := Magisk` OR
 - `EXTENDROM_PACKAGES := Magisk_v25.2` OR
 - `EXTENDROM_PACKAGES := SignMagisk_v23.0`
