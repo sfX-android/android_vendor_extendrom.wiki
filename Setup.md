@@ -30,7 +30,7 @@ You have 3 options to do that, choose the one you like more ;)
 
 ### option 1: just use an Android makefile (DEPRECATED)
 
-this option is marked deprecated and should not be used anymore. Please switch the option 2 which is the only recommended approach these days.
+this option is marked deprecated and should not be used anymore. Please switch to _**option 2**_ which is the only recommended approach these days.
 
 add the following in your `device/<vendor>/<model>/device.mk` (or any other existing device mk file):
 
