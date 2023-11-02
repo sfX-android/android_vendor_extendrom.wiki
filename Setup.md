@@ -28,7 +28,9 @@ Now sync this repo with e.g: `repo sync -j4 vendor/extendrom` (this will happen 
 
 You have 3 options to do that, choose the one you like more ;)
 
-### option 1: just use an Android makefile (legacy)
+### option 1: just use an Android makefile (DEPRECATED)
+
+this option is marked deprecated and should not be used anymore. Please switch the option 2 which is the only recommended approach these days.
 
 add the following in your `device/<vendor>/<model>/device.mk` (or any other existing device mk file):
 
@@ -62,7 +64,7 @@ $PWD/vendor/extendrom/er.sh
 ~~~
 
 
-### option 2: just use `vendorsetup.sh` (recommended)
+### option 2: just use `vendorsetup.sh` (RECOMMENDED)
 
 add the following in your `device/<vendor>/<model>/device.mk` (or any other existing device mk file):
 
@@ -87,7 +89,7 @@ $PWD/vendor/extendrom/er.sh
 
 ~~~
 
-### option 3: mix Makefile & `vendorsetup.sh`
+### option 3: mix Makefile & `vendorsetup.sh` (DEPRECATED)
 
 extendrom is flexible enough to also mix both options above. 
 
