@@ -130,7 +130,7 @@ mka otapackage
 Note: <br/>
 _`brunch` or `breakfast` will work as well ofc_
 
-## Android makefile / mixed with vendorsetup.sh
+## (DEPRECATED) Android makefile / mixed with vendorsetup.sh
 
 whenever you change something in `device/<vendor>/<model>/<device>.mk` you HAVE TO apply these changes first.
 
