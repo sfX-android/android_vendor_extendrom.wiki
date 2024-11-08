@@ -1,7 +1,9 @@
 # EXTENDROM_ALLOW_ANY_CALL_RECORDING
 
 ## :warning: WARNING :warning:
-Enabling / Disabling this option happens on your own responsibility as this might not be legal in your country. See [here](https://github.com/LineageOS/android_packages_apps_Dialer/blob/lineage-21.0/java/com/android/dialer/callrecord/res/xml/call_record_states.xml) for a list which might be incomplete though.
+Enabling / Disabling this option happens on your own responsibility as this might not be legal in your country.
+
+See [here](https://github.com/LineageOS/android_packages_apps_Dialer/blob/lineage-21.0/java/com/android/dialer/callrecord/res/xml/call_record_states.xml) for a list which might be incomplete though.
 
 
 ### State
