@@ -11,4 +11,4 @@ all flags HAVE TO be exported (i.e. `export <FLAG>=<value>`).<br/>This can be do
 |`EXTENDROM_BOOT_DEBUG`|`STABLE`|`main`|Enable a boot debugger|see [here](EXTENDROM_BOOT_DEBUG)|
 |`EXTENDROM_SIGNATURE_SPOOFING`|`STABLE`|`main`|Add signature spoofing support|see [here](EXTENDROM_SIGNATURE_SPOOFING)|
 |`EXTENDROM_SIGNING_PATCHES`|`STABLE`|`main`|Increase signing key sizes|see [here](EXTENDROM_SIGNING_PATCHES)|
-|`EXTENDROM_ALLOW_ANY_CALL_RECORDING`|`TESTING`|`main`|Override globally call recording limitations|see [here](EXTENDROM_ALLOW_ANY_CALL_RECORDING)|
+|`EXTENDROM_ALLOW_ANY_CALL_RECORDING`|`STABLE`|`main`|Override globally call recording limitations|see [here](EXTENDROM_ALLOW_ANY_CALL_RECORDING)|
