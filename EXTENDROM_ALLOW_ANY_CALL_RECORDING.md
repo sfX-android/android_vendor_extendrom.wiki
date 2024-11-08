@@ -16,7 +16,7 @@ _[1] will very likely work on lower and/or higher Android versions, too_
 ### Flags
 
 |flag|values|meaning|
-|--|--|--|--|
+|--|--|--|
 |EXTENDROM_ALLOW_ANY_CALL_RECORDING|can be unset or `true`|must be `true` to activate call recording in developer options|
 
 
