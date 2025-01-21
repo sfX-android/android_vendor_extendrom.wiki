@@ -13,8 +13,8 @@ _[1] will very likely work on lower and/or higher Android versions, too_
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
-|`EXTENDROM_PACKAGES`| must contain "`additional_repos.xml`"|will add additional default F-Droid repositories|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
-|`EXTENDROM_FDROID_REPOS`|can be set to any valid repo file name|will add additional specific F-Droid repositories|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
+|`EXTENDROM_PACKAGES`| must contain "`additional_repos.xml`"|will add additional default F-Droid repositories|`device/<vendor>/<model>/vendorsetup.sh`|
+|`EXTENDROM_FDROID_REPOS`|can be set to any valid repo file name|will add additional specific F-Droid repositories|`device/<vendor>/<model>/vendorsetup.sh`|
 
 
 #### Required flags
