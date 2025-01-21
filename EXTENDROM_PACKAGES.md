@@ -10,8 +10,8 @@
 
 |flag|values|meaning|where to configure|
 |--|--|--|--|
-|EXTENDROM_PACKAGES|list of packages to install/handle|here you control what should be integrated in your ROM and what not.|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
-|EXTENDROM_PACKAGES_SKIP_DL|`true` or `empty`| allows to skip already downloaded APKs specified by `EXTENDROM_PACKAGES`.<br/>extendrom will check if the APK is there regardless of that this flag and skip ONLY if the APK is missing or when it was not downloaded correctly before.|`device/<vendor>/<model>/vendorsetup.sh` or `device/<vendor>/<model>/<any>.mk`|
+|EXTENDROM_PACKAGES|list of packages to install/handle|here you control what should be integrated in your ROM and what not.|`device/<vendor>/<model>/vendorsetup.sh`|
+|EXTENDROM_PACKAGES_SKIP_DL|`true` or `empty`| allows to skip already downloaded APKs specified by `EXTENDROM_PACKAGES`.<br/>extendrom will check if the APK is there regardless of that this flag and skip ONLY if the APK is missing or when it was not downloaded correctly before.|`device/<vendor>/<model>/vendorsetup.sh`|
 
 
 #### Popular options
@@ -26,7 +26,7 @@ All options for the `EXTENDROM_PACKAGES` flag usually placed in `device/<vendor>
 | `Cromite_arm64`/`Cromite_webview64` | an alternative Browser and WebView based on Chromium | [Details](https://github.com/uazo/cromite/) |
 | `DNS66` | DNS66 allows blocking host names via DNS - does NOT require root | [Homepage](https://jak-linux.org/projects/dns66/) |
 | `Etar` | Etar is a material designed open source calendar, for everyone! | [Homepage](https://f-droid.org/en/packages/ws.xsoh.etar/) |
-| `F-Droid` | F-Droid is an installable catalogue of FOSS (Free and Open Source Software) applications | [Homepage](https://f-droid.org/) |
+| `F-Droid` | F-Droid is an installable catalogue of FOSS (Free and Open Source Software) applications<br/>You might want to check [EXTENDROM_FDROID_REPOS](EXTENDROM_FDROID_REPOS) as well!| [Homepage](https://f-droid.org/) |
 | `F-DroidPrivilegedExtension` | read the [notes](F‐Droid-notes) before enabling this! |  |
 | `Fennec` | Browser that supports current and anticipated web standards. | [Homepage](https://support.mozilla.org/products/mobile) |
 | `K9-Mail-latest` | Full-featured email client | [Homepage](https://k9mail.app/) |
