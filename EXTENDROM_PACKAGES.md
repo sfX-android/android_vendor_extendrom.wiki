@@ -22,6 +22,8 @@ All options for the `EXTENDROM_PACKAGES` flag usually placed in `device/<vendor>
 
 |EXTENDROM_PACKAGES|description|more|
 |--|--|--|
+|`AOSmium<ARCH>`/`AOSmium_webview<ARCH>`|an alternative Browser and WebView based on Chromium using Vanadium & Cromite patches|[Details](https://github.com/AXP-OS/build/wiki/Browser)|
+|`Cromite_arm64`/`Cromite_webview64`|an alternative Browser and WebView based on Chromium|[Details](https://github.com/uazo/cromite/)|
 |`noEOSappstore`|removes the /e/ OS app store. background [here - FAQ 0](https://forum.xda-developers.com/showpost.php?p=83196387&postcount=2)|
 |`F-Droid`|F-Droid is an installable catalogue of FOSS (Free and Open Source Software) applications|[Homepage](https://f-droid.org/)
 |`F-DroidPrivilegedExtension`|read the [notes](F‐Droid-notes) before enabling this!|
