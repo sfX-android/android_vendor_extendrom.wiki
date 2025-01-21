@@ -4,7 +4,7 @@
 
 |State|Branch|Supported Android versions|Tested on [1]|
 |--|--|--|--|
-|`STABLE`|`main`|`A9, A10, A11, A12, A13`| `A13`|
+|`STABLE`|`main`|`A9, A10, A11, A12, A13`|`A9, A10, A11, A12, A13`|
 
 _[1] will very likely work on lower and/or higher Android versions, too_
 
