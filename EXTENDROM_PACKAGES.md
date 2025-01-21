@@ -21,6 +21,7 @@ All options for the `EXTENDROM_PACKAGES` flag usually placed in `device/<vendor>
 |`EXTENDROM_PACKAGES=`|description|more|
 |--|--|--|
 | `AdAway` | A Free and Open Source ad blocker for Android | [Homepage](https://adaway.org/) |
+|`additional_repos.xml`|requirement to activate [selectable F-Droid repos]((EXTENDROM_FDROID_REPOS))|
 | `AOSmium<ARCH>`/`AOSmium_webview<ARCH>` | an alternative Browser and WebView based on Chromium using Vanadium & Cromite patches | [Details](https://github.com/AXP-OS/build/wiki/Browser) |
 | `AuroraStore` | an alternative google play store client - get (almost) any google play app you want | [Homepage](http://auroraoss.com/) |
 | `Cromite_arm64`/`Cromite_webview64` | an alternative Browser and WebView based on Chromium | [Details](https://github.com/uazo/cromite/) |
