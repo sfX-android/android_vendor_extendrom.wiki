@@ -10,7 +10,7 @@ See [here](https://github.com/LineageOS/android_packages_apps_Dialer/blob/lineag
 
 |State|Branch|Supported Android versions|Tested on [1]|
 |--|--|--|--|
-|`STABLE`|`main`|`A11`| `A11`|
+|`STABLE`|`main`|`A11, A13`| `A11, A13`|
 
 _[1] will very likely work on lower and/or higher Android versions, too_
 
