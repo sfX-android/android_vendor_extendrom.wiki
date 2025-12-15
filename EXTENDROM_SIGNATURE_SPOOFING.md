@@ -4,7 +4,7 @@
 
 |State|Branch|Supported Android version(s)|Tested on|Description|
 |--|--|--|--|--|
-|`STABLE`|`main`|`A13`|`A13`|see [here](Signature-spoofing-support)|
+|`STABLE`|`main`|`A9, A10, A11, A13, A15`|`A9, A10, A11, A13, A15`|see [here](Signature-spoofing-support)|
 
 In theory this can all be backported to any other version as well - likely A10 support will come soon.
 
