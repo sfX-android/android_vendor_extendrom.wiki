@@ -41,7 +41,7 @@ Keep in mind that this will conflict with OS coming with pre-integrated microG +
 
 extendrom supports LineageOS and LineageOS-based mainly. Porting the patch to another android source base is not hard but requires at least a bit knowledge when it comes to solve patch conflicts.
 
-1. setup your patch path in <br/>`vendor/extendrom/config/sigspoof/<lunch target>/A<android-version>`. <br/>Example: `vendor/extendrom/config/sigspoof/aoscp/A10`.<br/>Note: Always use the Android version, not the OS's own naming here (i.e. LOS 20 = A13)!
+1. setup your patch path in <br/>`vendor/extendrom/config/sigspoof/<lunch target>/A<android-version>`. <br/>Example: `vendor/extendrom/config/sigspoof/aoscp/A10`.<br/>Note: Always use the Android version, not the custom OS versioning here (i.e. LOS 20 = A13)!
 2. symlink all patches from the corresponding* lineage directory to yours. <br/>Example: cd `vendor/extendrom/config/sigspoof/aoscp/A10`<br/>`ln -s ../../lineage/A10/01-frameworks-base-core-api-current.patch` and repeat that for every file (not just for those ending with "patch")
 3. start a first patch try, i.e. set `EXTENDROM_SIGSPOOF_FORCE_PDIR` to your created patch directory and run extendrom
 4. the extendrom patches are as small as possible to make it easier for you to solve any patch conflicts, check the output of extendrom and if a patch does not apply:
