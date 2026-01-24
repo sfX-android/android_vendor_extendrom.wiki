@@ -6,8 +6,6 @@
 |--|--|--|--|--|
 |`STABLE`|`main`|`A9, A10, A11, A13, A15`|`A9, A10, A11, A13, A15`|see [here](Signature-spoofing-support)|
 
-In theory this can all be backported to any other version as well - likely A10 support will come soon.
-
 ### Flags
 
 |flag|values|meaning|where to configure|
